@@ -606,6 +606,9 @@ function mostrarFicha(cuenta) {
     nombreTitulo.textContent = cuenta.nombre;
     titulo.appendChild(nombreTitulo);
 
+    // El título de la pestaña: así cada pestaña dice qué ficha tiene abierta.
+    document.title = cuenta.codigo + " " + cuenta.nombre + " · Cuentas PGC";
+
     // Las etiquetas se vacían primero: si antes se mostró otra cuenta,
     // sus etiquetas no deben quedarse.
     etiquetas.replaceChildren();
@@ -847,6 +850,9 @@ function mostrarCuentaDeLaUrl() {
     }
 
     aviso.hidden = true;
+    // El título vuelve al de la web; si luego se abre una ficha,
+    // mostrarFicha lo cambia por el de la cuenta.
+    document.title = "Cuentas PGC";
 
     // Sin código, la página queda como al entrar: sin ficha.
     if (codigo === "") {

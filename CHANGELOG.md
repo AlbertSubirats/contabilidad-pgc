@@ -10,6 +10,27 @@ El historial de **decisiones** y **cambios** del proyecto, con su *por qué*.
 
 ---
 
+## 2026-12-06
+
+### Cambio · Paso 20·13: el título de cada ficha en la pestaña
+**Qué:** al abrir una ficha, la pestaña dice el código y el nombre de la
+cuenta ("430 Clientes · Cuentas PGC"); lo pone `mostrarFicha` con
+`document.title`. Sin ficha (el inicio, o un código que no existe), vuelve a
+"Cuentas PGC": `mostrarCuentaDeLaUrl` lo pone al principio, junto a la puesta
+a cero del aviso, antes de decidir qué se enseña. En `index.html`, una
+`<meta name="description">` con lo que es la web, para los resultados de
+Google. Lo escribió Albert. Comprobado en el navegador: la 430, la vuelta al
+inicio y `#999`.
+**Por qué:** con varias fichas abiertas, cada pestaña dice cuál es, y el
+historial y los favoritos guardan un nombre que sirve. El título se devuelve
+en un solo sitio, antes de los dos `if`, y no en cada caso sin ficha: es el
+mismo patrón que ya seguía el aviso (se esconde primero y se enseña si hace
+falta), y no se puede olvidar en un caso nuevo. La descripción es de la web
+entera porque, para Google, todas las fichas son una sola página (lo que va
+detrás del `#` no llega al servidor). Queda fuera del código, y lo hace
+Albert con su cuenta de Google: dar de alta la web en Google Search Console
+cuando esté publicada.
+
 ## 2026-10-15
 
 ### Decisión · Cómo dar a conocer la web
