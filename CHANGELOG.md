@@ -12,6 +12,22 @@ El historial de **decisiones** y **cambios** del proyecto, con su *por qué*.
 
 ## 2026-12-06
 
+### Cambio · La web, verificada en Google Search Console
+**Qué:** en `index.html`, la etiqueta `<meta name="google-site-verification">`
+que da Search Console, para demostrar que la web es de Albert. La propiedad es
+de tipo «Prefijo de la URL», `https://albertsubirats.github.io/contabilidad-pgc/web/`,
+y está a nombre de una cuenta de Google creada con el correo profesional de
+Albert (no hace falta un Gmail). Es la parte del paso 20·13 que quedaba fuera
+del código.
+**Por qué:** de tipo «Prefijo» y no «Dominio» porque el dominio `github.io` es
+de GitHub y no se puede tocar; con `/web/` porque la raíz del repositorio
+publica el `README.md`, y la página de verdad, donde va la etiqueta, está en
+`web/`. Con la etiqueta, y no con un fichero de Google, porque no añade nada
+nuevo al repositorio. **La etiqueta no se quita nunca:** Google la vuelve a
+mirar de vez en cuando, y si no la encuentra, la web deja de estar verificada.
+El código no es secreto: está a la vista en el código fuente y solo sirve
+junto a la cuenta de Google.
+
 ### Cambio · Paso 20·13: el título de cada ficha en la pestaña
 **Qué:** al abrir una ficha, la pestaña dice el código y el nombre de la
 cuenta ("430 Clientes · Cuentas PGC"); lo pone `mostrarFicha` con
