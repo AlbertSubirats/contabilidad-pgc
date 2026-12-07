@@ -12,6 +12,20 @@ El historial de **decisiones** y **cambios** del proyecto, con su *por qué*.
 
 ## 2026-12-07
 
+### Decisión · El analizador, con la estructura de la wiki
+**Qué:** entre dos maquetas, Albert elige la 1. La página del analizador se
+reparte en tres columnas, como la de las fichas: las vistas del caso a la
+izquierda, el trabajo en el centro y una ficha rápida a la derecha con el
+cuadre y las masas. Se guarda como `docs/mockups/e-analyzer.html` y se
+añade a la tabla de maquetas de `CLAUDE.md`. La otra era un cuaderno de una
+sola columna, con los apartados numerados uno debajo de otro.
+**Por qué:** mientras clasificas las partidas ves al momento si el balance
+cuadra y cómo se mueven las masas. Además, quien ya conoce las fichas
+reconoce la página sin que nadie se la explique. La maqueta es un HTML y no
+una imagen: se abre con doble clic, usa los colores de `styles.css` y se
+puede retocar. En ella no aparecen el azul ni el ámbar, porque en esta web
+significan Debe y Haber. Lo que pasa en el móvil queda para el paso A·4.
+
 ### Decisión · El analizador de balances entra en la hoja de ruta
 **Qué:** una fase nueva, la 2 bis, con los pasos A·0 a A·13 y un esbozo
 del resto. Es la conversación que pedía `docs/lessons-plan.md` antes de

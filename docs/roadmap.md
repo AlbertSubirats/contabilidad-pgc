@@ -520,6 +520,14 @@ ejercicio del curso.
 **Qué:** `web/analysis.html`, enlazada desde la cabecera, que pinta el
 modelo de balance vacío.
 
+> **Decidido antes de empezar (07/12/2026):** la página sigue la estructura
+> de la wiki, como la de las fichas: las vistas del caso a la izquierda
+> (donde va el árbol), el trabajo en el centro y, a la derecha, una ficha
+> rápida con el cuadre y las masas siempre a la vista. La maqueta es
+> `docs/mockups/e-analyzer.html`. **Pendiente:** en el móvil el cuadre importa
+> más que en las fichas, y probablemente tiene que verse encima del trabajo,
+> no esconderse.
+
 #### Paso A·5 · Escribir las partidas
 **Qué:** un formulario para añadir partidas y años.
 **Aprendes:** formularios; leer números escritos en castellano ("1.400,50").

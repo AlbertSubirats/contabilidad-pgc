@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<!--
+  Maqueta E · El analizador de balances (elegida el 07/12/2026).
+
+  Es un dibujo, no la página de verdad: no tiene JavaScript, los
+  desplegables no se despliegan y las cifras están escritas a mano.
+  Sirve para ver cómo se reparte la página antes de construirla.
+  Se abre con doble clic.
+
+  El caso es inventado (Papelería Rius, S.L.). "Clientes" está sin
+  clasificar a propósito, para enseñar cómo avisa la web: mientras falte
+  una partida, el balance no cuadra.
+-->
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Maqueta E · Analizador</title>
+    <style>
+        /* Los mismos colores que web/styles.css. El azul del Debe y el ámbar
+           del Haber no aparecen: en esta web quieren decir Debe y Haber. */
+        :root {
+            --color-papel: #FBF9F4;
+            --color-papel-oscuro: #F3EFE6;
+            --color-papel-claro: #FFFEFB;
+            --color-tinta: #2B2722;
+            --color-tinta-suave: #6B6459;
+            --color-tinta-marron: #4A2E1E;
+            --color-linea: #E6E0D4;
+            --color-enlace: #2A6B7C;
+            --color-aviso: #8A3B2E;
+            --color-aviso-claro: #FBEFEC;
+        }
+
+        body {
+            margin: 0;
+            background: var(--color-papel);
+            color: var(--color-tinta);
+            font-family: system-ui, sans-serif;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .serifa { font-family: Georgia, serif; }
+
+        .cabecera {
+            display: flex;
+            align-items: center;
+            gap: 2em;
+            padding: 0.8em 1.5em;
+            background: var(--color-papel-claro);
+            border-bottom: 1px solid var(--color-linea);
+        }
+        .cabecera a { color: var(--color-enlace); text-decoration: none; }
+        .cabecera .actual { color: var(--color-tinta); border-bottom: 2px solid var(--color-enlace); }
+
+        .pagina {
+            display: grid;
+            grid-template-columns: 16em 1fr 16em;
+        }
+
+        .indice {
+            background: var(--color-papel-claro);
+            border-right: 1px solid var(--color-linea);
+            padding: 1.2em 1em;
+            min-height: 80vh;
+        }
+        .titulillo {
+            font-size: 0.75em;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-tinta-suave);
+            margin: 1.2em 0 0.5em;
+        }
+        .indice div { padding: 0.2em 0.6em; color: var(--color-tinta-suave); }
+        .indice .elegida {
+            background: var(--color-papel-oscuro);
+            color: var(--color-tinta);
+            border-left: 2px solid var(--color-enlace);
+        }
+
+        .centro { padding: 1.5em 2.5em; }
+        .migas { color: var(--color-enlace); font-size: 0.85em; }
+        h1 { font-family: Georgia, serif; font-weight: 400; font-size: 2em; margin: 0.2em 0; }
+        h1 b { font-weight: 700; }
+        h1 span { color: var(--color-tinta-marron); }
+
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 0.45em 0.5em; border-bottom: 1px solid var(--color-linea); text-align: left; }
+        th { font-weight: 400; font-size: 0.85em; color: var(--color-tinta-suave); }
+        .importe { text-align: right; font-variant-numeric: tabular-nums; }
+
+        .epigrafe {
+            font-size: 0.85em;
+            color: var(--color-enlace);
+            background: var(--color-papel-claro);
+            border: 1px solid var(--color-linea);
+            border-radius: 4px;
+            padding: 0.15em 0.5em;
+            white-space: nowrap;
+        }
+        .epigrafe.sin-clasificar {
+            color: var(--color-aviso);
+            background: var(--color-aviso-claro);
+        }
+
+        .acciones { margin-top: 1em; color: var(--color-enlace); }
+
+        .rapida { padding: 1.5em 1em; }
+        .caja {
+            background: var(--color-papel-claro);
+            border: 1px solid var(--color-linea);
+            border-radius: 6px;
+            padding: 0.8em;
+            margin-bottom: 1em;
+        }
+        .caja .titulillo { margin-top: 0; }
+        .fila { display: flex; justify-content: space-between; }
+        .aviso { color: var(--color-aviso); }
+    </style>
+</head>
+<body>
+    <header class="cabecera">
+        <span class="serifa" style="font-size: 1.3em; font-weight: 700;">Cuentas PGC</span>
+        <a href="#">Cuadro de cuentas</a>
+        <a href="#" class="actual">Analizador</a>
+        <a href="#" style="margin-left: auto;">Acerca de esta web</a>
+    </header>
+
+    <div class="pagina">
+        <!-- Izquierda: las vistas del caso, como el árbol de las fichas -->
+        <nav class="indice">
+            <p class="titulillo">El caso</p>
+            <div class="elegida">Partidas</div>
+            <div>Balance ordenado</div>
+            <p class="titulillo">Análisis</p>
+            <div>Porcentajes</div>
+            <div>Gráfico</div>
+            <div>Comparativa</div>
+            <div>Fondo de maniobra</div>
+            <div>Origen y aplicación</div>
+        </nav>
+
+        <!-- Centro: el trabajo de la vista elegida -->
+        <main class="centro">
+            <div class="migas">Analizador › Papelería Rius, S.L. › Partidas</div>
+            <h1><b>Partidas</b> <span>Papelería Rius, S.L.</span></h1>
+            <p style="color: var(--color-tinta-suave);">Coloca cada partida en su epígrafe del modelo de balance.</p>
+
+            <table>
+                <tr><th>Partida</th><th class="importe">20X1</th><th class="importe">20X2</th><th>Epígrafe</th></tr>
+                <tr><td>Terrenos y construcciones</td><td class="importe">30.000</td><td class="importe">30.000</td><td><span class="epigrafe">A) II. Inmovilizado material ▾</span></td></tr>
+                <tr><td>Maquinaria</td><td class="importe">12.000</td><td class="importe">15.000</td><td><span class="epigrafe">A) II. Inmovilizado material ▾</span></td></tr>
+                <tr><td>Amortización acumulada del inmovilizado material</td><td class="importe">−4.000</td><td class="importe">−6.000</td><td><span class="epigrafe">A) II. Inmovilizado material ▾</span></td></tr>
+                <tr><td>Mercaderías</td><td class="importe">8.000</td><td class="importe">9.500</td><td><span class="epigrafe">B) II. Existencias ▾</span></td></tr>
+                <tr><td>Clientes</td><td class="importe">6.500</td><td class="importe">7.200</td><td><span class="epigrafe sin-clasificar">Sin clasificar ▾</span></td></tr>
+                <tr><td>Bancos</td><td class="importe">2.500</td><td class="importe">1.800</td><td><span class="epigrafe">B) VII. Efectivo ▾</span></td></tr>
+                <tr><td>Capital social</td><td class="importe">25.000</td><td class="importe">25.000</td><td><span class="epigrafe">A-1) I. Capital ▾</span></td></tr>
+                <tr><td>Reservas</td><td class="importe">6.000</td><td class="importe">7.500</td><td><span class="epigrafe">A-1) III. Reservas ▾</span></td></tr>
+                <tr><td>Resultado del ejercicio</td><td class="importe">1.500</td><td class="importe">2.000</td><td><span class="epigrafe">A-1) VII. Resultado del ejercicio ▾</span></td></tr>
+                <tr><td>Deudas a l/p con entidades de crédito</td><td class="importe">12.000</td><td class="importe">10.000</td><td><span class="epigrafe">B) II. Deudas a largo plazo ▾</span></td></tr>
+                <tr><td>Proveedores</td><td class="importe">7.000</td><td class="importe">8.500</td><td><span class="epigrafe">C) V. Acreedores comerciales ▾</span></td></tr>
+                <tr><td>Deudas a c/p con entidades de crédito</td><td class="importe">3.500</td><td class="importe">4.500</td><td><span class="epigrafe">C) III. Deudas a corto plazo ▾</span></td></tr>
+            </table>
+            <div class="acciones">+ Añadir partida &nbsp;·&nbsp; + Añadir año</div>
+        </main>
+
+        <!-- Derecha: la ficha rápida del caso, siempre a la vista -->
+        <aside class="rapida">
+            <div class="caja">
+                <p class="titulillo">Cuadre 20X2</p>
+                <div class="fila"><span>Activo</span><span>50.300</span></div>
+                <div class="fila"><span>PN y pasivo</span><span>57.500</span></div>
+                <div class="aviso" style="margin-top: 0.5em;">✗ No cuadra: faltan 7.200 en el activo</div>
+            </div>
+            <div class="caja">
+                <p class="titulillo">Masas 20X2</p>
+                <div class="fila"><span>Activo no corriente</span><span>39.000</span></div>
+                <div class="fila"><span>Existencias</span><span>9.500</span></div>
+                <div class="fila"><span>Realizable</span><span class="aviso">0</span></div>
+                <div class="fila"><span>Disponible</span><span>1.800</span></div>
+                <div class="fila"><span>Patrimonio neto</span><span>34.500</span></div>
+                <div class="fila"><span>Pasivo no corriente</span><span>10.000</span></div>
+                <div class="fila"><span>Pasivo corriente</span><span>13.000</span></div>
+                <div class="aviso" style="margin-top: 0.5em; font-size: 0.85em;">1 partida sin clasificar</div>
+            </div>
+        </aside>
+    </div>
+</body>
+</html>
