@@ -232,7 +232,9 @@ Los descarga `tools/download_boe.py`. **No se editan a mano nunca.**
    1. `python tools/download_boe.py` descarga la versión nueva;
    2. `git diff sources/` enseña qué ha cambiado en la ley;
    3. se ejecutan el parser y el verificador;
-   4. commit `chore: actualizar el PGC a la versión del BOE de <fecha>`.
+   4. se cambia a mano, en `web/about.html`, la fecha de la versión del texto
+      (la `fecha_actualizacion` más reciente de `sources/boe/indice.xml`);
+   5. commit `chore: actualizar el PGC a la versión del BOE de <fecha>`.
 4. **Las erratas del texto oficial se respetan** (por ejemplo, "CARÁCTERÍSTICAS"
    en el subgrupo 50). La herramienta reproduce la norma tal como se publicó.
 

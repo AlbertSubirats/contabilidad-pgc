@@ -135,6 +135,32 @@ body {
     text-decoration: none;
 }
 
+/* El enlace "Acerca de esta web", en el color de enlace y sin subrayar hasta pasar el
+    ratón, como las migas. justify-self: end lo arrima a la derecha de su casilla.
+    En pantalla estrecha va en su propia fila, debajo del buscador, y ocupa
+    todo el ancho (grid-column: 1 / -1, igual que el buscador): así
+    justify-self: end lo lleva al borde derecho de la cabecera.
+    En pantalla ancha vuelve a una sola casilla (grid-column: auto): como es
+    lo último de la cabecera, cae en la tercera columna, a la derecha. */
+.enlace-acerca {
+    grid-column: 1 / -1;
+    justify-self: end;
+    font-size: 09.em;
+    color: var(--color-enlace);
+    text-decoration: none;
+}
+
+.enlace-acerca:hover,
+.enlace-acerca:focus-visible {
+    text-decoration: underline;
+}
+
+@media (min-width: 64em) {
+    .enlace-acerca {
+        grid-column: auto;
+    }
+}
+
 /* El árbol y la cabecera, en el papel más claro; la ficha, en el de fondo.
    Es la diferencia de tono entre zonas de la maqueta A. */
 .columna-arbol {
@@ -983,4 +1009,46 @@ details[open] > summary::before {
     font-family: Georgia, serif;
     font-size: 0.9em;
     line-height: 1.5;
+}
+
+/* La página "Acerca de", con la letra del texto de la norma en la ficha:
+   serifa, algo más grande, con aire entre líneas, justificada y con guiones
+   automáticos. Centrada y con las líneas de 40em como mucho, por lo mismo
+   que la definición: así se leen bien. */
+.pagina-texto {
+    max-width: 40em;
+    margin-left: auto;
+    margin-right: auto;
+    font-family: Georgia, serif;
+    font-size: 1.05em;
+    line-height: 1.6;
+    text-align: justify;
+    hyphens: auto;
+}
+
+/* El título, como el de la ficha: serifa, grande y sin negrita. */
+.pagina-texto h1 {
+    margin: 0.3em 0 0.4em;
+    font-size: 2em;
+    font-weight: normal;
+    line-height: 1.15;
+}
+
+/* Los apartados, más pequeños que el título, con aire por encima para
+   separarlos del anterior. */
+.pagina-texto h2 {
+    margin: 1.6em 0 0.3em;
+    font-size: 1.3em;
+    font-weight: normal;
+}
+
+/* La primera frase, como la definición de la ficha: algo más grande. */
+.entradilla {
+    font-size: 1.15em;
+}
+
+/* Los enlaces del texto, en el color de enlace. Aquí sí van subrayados:
+   en medio de un párrafo, el subrayado es lo que dice "esto es un enlace". */
+.pagina-texto a {
+    color: var(--color-enlace);
 }

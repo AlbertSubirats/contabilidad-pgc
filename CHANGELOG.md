@@ -10,6 +10,36 @@ El historial de **decisiones** y **cambios** del proyecto, con su *por qué*.
 
 ---
 
+## 2026-12-07
+
+### Cambio · Paso 20·14: la página «Acerca de»
+**Qué:** una página nueva, `web/about.html`, con cuatro apartados: de dónde
+salen los datos (el texto consolidado del BOE, `BOE-A-2007-19884`, en su
+versión actualizada el 21/12/2024, erratas incluidas), que no es el texto
+oficial, quién la ha hecho y la privacidad. Se llega desde el enlace «Acerca
+de esta web» de la cabecera de `index.html`: en pantalla ancha, a la derecha,
+en la tercera columna de la cabecera, la que estaba vacía; en el móvil, en
+su propia fila bajo el buscador. La página comparte `styles.css`, y su texto
+(`.pagina-texto`) tiene la letra de la definición de la ficha. El texto lo
+ajustó Albert, y lo escribió él por trozos. Comprobado en el navegador en
+ancho y en móvil, y el «atrás» desde la 430.
+**Por qué:** antes de dar a conocer la web, quien llegue tiene que saber de
+dónde salen los datos y de qué puede fiarse. Las cuatro decisiones, de Albert:
+- **Una página aparte, y no una ficha más (`#acerca-de`):** es HTML casi sin
+  JavaScript, el «atrás» funciona solo y el enrutador no se toca.
+- **Una cabecera sencilla, sin buscador:** el buscador necesita `app.js` y los
+  datos. El HTML de la cabecera queda repetido en las dos páginas; sin paso de
+  compilación no hay forma sencilla de evitarlo, y con dos páginas se asume.
+- **La fecha del BOE, escrita a mano:** cambia una vez cada pocos años, y
+  sacarla con el parser obligaba a tocar el parser, el JSON y el JavaScript.
+  Para no olvidarla, es un punto más del procedimiento de actualización de la
+  sección 7 de `CLAUDE.md`.
+- **Contacto por las incidencias de GitHub, sin correo:** la página es
+  pública y un correo escrito en ella atrae spam.
+La privacidad dice que la web no usa cookies ni guarda nada, y también que
+GitHub Pages puede registrar datos técnicos de las visitas (la IP): prometer
+«no se recoge ningún dato» sin ese matiz no sería verdad.
+
 ## 2026-12-06
 
 ### Cambio · La web, verificada en Google Search Console
