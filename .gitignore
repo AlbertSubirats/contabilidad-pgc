@@ -7,3 +7,6 @@ __pycache__/
 # Ficheros que Windows deja por las carpetas
 Thumbs.db
 desktop.ini
+
+# Material del curso, pertenece a su autor y no se puede publicar
+material/

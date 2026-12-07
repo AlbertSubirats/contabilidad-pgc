@@ -12,6 +12,16 @@ El historial de **decisiones** y **cambios** del proyecto, con su *por qué*.
 
 ## 2026-12-07
 
+### Cambio · Paso A·0: el material del curso, fuera de git
+**Qué:** material/ entra en el .gitignore y ahí irán los cuatro documentos
+del curso.
+**Por qué:** Se trata de una decisión en pos de respetar los derechos de
+autor. El curso nos lo ha facilitado el profesor a los alumnos del curso
+así que explicaremos el contenido con nuestras propias palabras pero
+seguiremos sus ideas. De haber copiado los archivos en la carpeta antes de
+establecer la regla y que por accidente se subiera a git quedarían en el
+historial público aunque se borraran después.
+
 ### Decisión · Que se vea de dónde sale cada masa
 **Qué:** Albert quiere que quede claro de dónde salen el realizable, el
 disponible y el resto de masas. De cuatro ideas, elige dos, y las quiere
