@@ -445,6 +445,126 @@ oficial, y que no usa cookies ni recoge datos. Enlazada desde la cabecera.
 
 ---
 
+## Fase 2 bis · El analizador de balances
+
+Añadida el 07/12/2026. El curso del máster va de análisis de balances y
+ratios, y para estudiarlo hace falta poder meter un balance y mirarlo de
+muchas formas. Por eso va **antes del simulador**. No lo necesita: el
+simulador va de los asientos al balance; el analizador parte de un balance
+ya hecho, el del enunciado. Las reglas del contenido están en
+`docs/lessons-plan.md` (no se copia el material; las fórmulas y orientaciones
+llevan su origen).
+
+**La idea:** un **caso** es una empresa con sus partidas y los importes de
+varios años. Albert hace lo mismo que en el ejercicio: coloca cada partida en
+su **epígrafe del modelo normal de balance** (que sale del BOE), y de los
+epígrafes salen las **masas** del análisis. Sobre el mismo caso, cada parte
+del curso es una vista. La web no clasifica sola: clasificar es el ejercicio.
+
+**El analizador vive en su propia página**, `web/analysis.html`, como
+`about.html`. Enlaza a las fichas de cuentas (`index.html#430`), pero no toca
+el enrutador ni los enlaces que ya existen.
+
+Los primeros pasos están detallados; los del final, esbozados.
+
+### Preparación
+
+#### Paso A·0 · El material, fuera de git
+**Qué:** `material/` entra en el `.gitignore` y, **después**, Albert copia
+dentro los cuatro `.docx` de las lecciones.
+**Aprendes:** por qué el orden importa: un `git add .` antes del
+`.gitignore` los habría subido a un repositorio público.
+**Compruebas:** `git status` solo enseña el `.gitignore` modificado.
+`chore: reservar la carpeta del material del curso`
+
+### Los datos
+
+#### Paso A·1 · El modelo de balance, desde el BOE
+**Qué:** el parser saca del bloque `balance` del BOE el árbol del modelo
+normal (A) → I. → 1. → a)) y lo guarda en `data/balance-model.json`.
+**Aprendes:** reutilizar `boe_reader.py`; montar un árbol a partir de una
+numeración.
+**Compruebas:** el activo no corriente sale con sus siete epígrafes, del I
+al VII.
+`feat: extraer el modelo de balance del BOE`
+
+> Las líneas que añaden los modelos del Registro Mercantil ("Clientes... a
+> largo plazo / a corto plazo", "Reserva de capitalización") no están en el
+> BOE y no entran.
+
+#### Paso A·2 · Las masas del análisis
+**Qué:** a qué masa va cada epígrafe: activo no corriente, existencias,
+realizable, disponible, patrimonio neto, pasivo no corriente y pasivo
+corriente. Sale del material (lección 1) y lo revisa Albert. El verificador
+comprueba que no queda ningún epígrafe sin masa.
+**Aprendes:** cómo un dato puede depender de otro sin repetirlo.
+**Compruebas:** "VII. Efectivo y otros activos líquidos equivalentes" va al
+disponible.
+
+> **Se decide en este paso:** si se aceptan datos escritos a mano en `data/`.
+> Hasta ahora todo lo que hay ahí lo genera un script a partir de `sources/`.
+
+#### Paso A·3 · La forma de un caso
+**Qué:** una empresa, sus años y sus partidas (nombre, importe de cada año
+y el epígrafe que le pone Albert). Sin interfaz: solo los datos y las
+funciones que los manejan. Con un ejemplo clásico **inventado**, no el de un
+ejercicio del curso.
+**Aprendes:** diseñar un dato antes de pintarlo, como en el paso 7.
+
+> El caso guarda las partidas igual vengan de donde vengan: del formulario
+> o, algún día, del importador.
+
+### La interfaz
+
+#### Paso A·4 · La página del analizador
+**Qué:** `web/analysis.html`, enlazada desde la cabecera, que pinta el
+modelo de balance vacío.
+
+#### Paso A·5 · Escribir las partidas
+**Qué:** un formulario para añadir partidas y años.
+**Aprendes:** formularios; leer números escritos en castellano ("1.400,50").
+
+#### Paso A·6 · Clasificar
+**Qué:** un desplegable de epígrafe en cada partida. El balance ordenado se
+rellena solo, con sus totales, y avisa si cuadra o no cuadra.
+
+#### Paso A·7 · Guardar
+**Qué:** el caso se guarda en `localStorage` y sigue ahí al volver.
+
+#### Paso A·8 · Exportar e importar el caso
+**Qué:** el caso entero, con su clasificación, como fichero, para guardarlo
+o pasárselo a un compañero.
+
+### El análisis del balance (lección 2)
+
+- **A·9.** Las masas y sus porcentajes (análisis vertical).
+- **A·10.** El gráfico del balance en bloques, en SVG.
+- **A·11.** La comparativa entre años, base 100 (análisis horizontal).
+- **A·12.** El fondo de maniobra y los principios orientadores.
+- **A·13.** El estado de origen y aplicación de fondos.
+
+### Esbozado, se detalla al llegar
+
+- Los ratios del balance: liquidez, endeudamiento, rotación, cobro y pago.
+- La cuenta de pérdidas y ganancias, con su modelo también sacado del BOE.
+- El análisis de las ventas y el umbral de rentabilidad (lección 3).
+- Los gastos, la productividad, la eficacia y la eficiencia (lección 3).
+- La rentabilidad y el crecimiento (lección 4).
+
+> **Pendiente, sin paso:** el importador de partidas. Primero, pegar desde
+> Excel (Excel copia las celdas como texto con tabuladores); después, si
+> hace falta, un fichero CSV. El `.xlsx` no: es un ZIP con XML y obligaría a
+> meter una librería. Encaja después del A·8.
+>
+> **Para después de la fase 4:** que el balance que salga del simulador
+> pueda abrirse en el analizador.
+>
+> **Se decide al llegar:** el nombre de la web ("Cuentas PGC" se queda
+> corto) y qué hacer con el vocabulario antiguo del material (circulante,
+> exigible...).
+
+---
+
 ## Fase 3 · El simulador (módulo 3)
 
 Esbozado. Se detalla al llegar.

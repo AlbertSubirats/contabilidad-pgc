@@ -24,8 +24,14 @@ Facultat de Dret). Las ha pasado de PowerPoint a Word:
 | 3 | `Analisis de la cuenta de perdidas y ganancias.docx` | Porcentajes y base 100, comparativa entre años, ratios de ventas, umbral de rentabilidad (con un ejercicio resuelto), análisis de los gastos, productividad, eficacia y eficiencia. |
 | 4 | `Analisis de la rentabilidad y el crecimiento.docx` | Rendimiento (ROA/ROI), rentabilidad financiera (ROE) y sus descomposiciones, apalancamiento financiero, conjunto de ratios de endeudamiento, autofinanciación, tipos de crecimiento empresarial. |
 
-**Estado: es una idea, no un plan aprobado.** Albert todavía no ha decidido
-cómo encajarlo. Nada de este documento está en `docs/roadmap.md`. Por tanto:
+**Estado (07/12/2026): la primera parte ya está en la hoja de ruta**, como
+la fase 2 bis, "El analizador de balances". Las decisiones de esa
+conversación están en `CHANGELOG.md`: las 1, 2 y 6 de la sección 5 están
+resueltas; la 4 se decide en el paso A·2; la 5 y la 7, al llegar. Lo que
+sigue de esta sección explica cómo se empezó; para trabajar, manda la hoja
+de ruta.
+
+Antes de esa conversación, la regla era esta:
 
 - **No escribas código de las lecciones** hasta que Albert y tú hayáis
   convertido esto en pasos de la hoja de ruta y él haya pedido el primero.

@@ -12,6 +12,41 @@ El historial de **decisiones** y **cambios** del proyecto, con su *por qué*.
 
 ## 2026-12-07
 
+### Decisión · El analizador de balances entra en la hoja de ruta
+**Qué:** una fase nueva, la 2 bis, con los pasos A·0 a A·13 y un esbozo
+del resto. Es la conversación que pedía `docs/lessons-plan.md` antes de
+escribir código de las lecciones. Se decidió, con Albert:
+- **Va antes del simulador.** El curso es de análisis de balances y ratios,
+  y es lo que Albert necesita estudiar ahora. Además no depende del
+  simulador: parte de un balance ya hecho, el del enunciado. La conexión
+  entre los dos (abrir en el analizador el balance que sale del simulador)
+  queda para después de la fase 4.
+- **Se meten las partidas, y Albert las clasifica.** En los ejercicios del
+  máster el balance llega por partidas sueltas y hay que agruparlas, y eso es
+  justo lo que se estudia. Si la web clasificara sola, le quitaría el
+  ejercicio y necesitaría una tabla de correspondencias con fuente.
+  Clasificando él, la web no inventa contenido contable.
+- **En dos niveles: partida → epígrafe del modelo normal → masa.** Es como
+  los hace Albert (su plantilla de Excel, sacada de un balance del Registro
+  Mercantil), y deja un balance presentable. El modelo sale del BOE, que ya
+  está en `sources/`, no de la plantilla, que tiene líneas que el BOE no trae y
+  alguna errata. Qué epígrafe es "realizable" y cuál "disponible" sale del
+  material.
+- **Una página aparte, `web/analysis.html`.** No toca el enrutador ni rompe
+  los enlaces `#430` que ya se hayan compartido. `app.js` no crece, y cada
+  fichero tiene un solo trabajo. Es lo mismo que se hizo con `about.html`.
+- **Varios años por caso, no dos.** Los ejercicios traen cuatro años.
+- **Un ejemplo inventado.** Las cifras de los ejercicios del curso no se
+  publican.
+- **Primero, las partidas a mano. El importador, más adelante.** Para pegar
+  desde Excel no hace falta ninguna librería, y el CSV tampoco. El `.xlsx`
+  no, porque obligaría a meter una. Para no cerrarle la puerta, el caso
+  guarda las partidas igual vengan de donde vengan.
+**Por qué así y no antes:** el plan de las lecciones pedía decidir primero,
+sin código, y una por una. Quedan para el paso en que aparezcan el nombre de
+la web, el vocabulario antiguo del material y si se aceptan datos escritos a
+mano en `data/` (este último, en el A·2).
+
 ### Cambio · Paso 20·14: la página «Acerca de»
 **Qué:** una página nueva, `web/about.html`, con cuatro apartados: de dónde
 salen los datos (el texto consolidado del BOE, `BOE-A-2007-19884`, en su
