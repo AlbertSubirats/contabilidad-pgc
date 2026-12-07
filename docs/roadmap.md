@@ -569,7 +569,9 @@ modelo de balance vacío.
 > **Decidido antes de empezar (07/12/2026):** la página sigue la estructura
 > de la wiki, como la de las fichas: las vistas del caso a la izquierda
 > (donde va el árbol), el trabajo en el centro y, a la derecha, una ficha
-> rápida con el cuadre y las masas siempre a la vista. La maqueta es
+> rápida con el cuadre y las masas siempre a la vista (se queda pegada al
+> bajar). El centro es el de la maqueta del cuaderno: apartados numerados,
+> uno debajo de otro. La maqueta, fusión de las dos, es
 > `docs/mockups/e-analyzer.html`. **Pendiente:** en el móvil el cuadre importa
 > más que en las fichas, y probablemente tiene que verse encima del trabajo,
 > no esconderse.
@@ -584,6 +586,15 @@ rellena solo, con sus totales, y avisa si cuadra o no cuadra. Junto al
 desplegable se puede consultar qué cuentas lleva el epígrafe elegido, con
 enlace a su ficha de la wiki: es consultar el PGC, no clasificar. La web no
 elige ni corrige.
+
+> **Decidido antes de empezar (07/12/2026):** una sola vista, "Clasificar",
+> con dos apartados. Arriba, las partidas **en el orden del enunciado**, con
+> el epígrafe debajo del nombre y el aviso "Quedan N por clasificar". Las
+> filas no cambian de sitio al clasificarlas. Debajo, el balance ordenado en
+> dos columnas (activo frente a patrimonio neto y pasivo), con un selector
+> de año y solo los epígrafes con importe. Lo que se ordena a medida que se
+> clasifica es el balance, no la lista. Así, el centro enseña partida →
+> epígrafe y la ficha rápida, epígrafe → masa.
 
 #### Paso A·7 · Guardar
 **Qué:** el caso se guarda en `localStorage` y sigue ahí al volver.

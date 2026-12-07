@@ -1,15 +1,26 @@
 <!DOCTYPE html>
 <!--
-  Maqueta E · El analizador de balances (elegida el 07/12/2026).
+  Maqueta E · El analizador de balances.
+
+  Es la fusión de las dos maquetas del 07/12/2026: el marco de la 1
+  (estructura de wiki: vistas a la izquierda, ficha rápida a la derecha)
+  y el centro de la 2 (las partidas arriba y el balance ordenado debajo,
+  en sus dos columnas).
+
+  Cada columna enseña un nivel de la clasificación:
+  - en el centro, partida → epígrafe (el balance ordenado del modelo);
+  - a la derecha, epígrafe → masa (el cuadre y las siete masas).
+  Las partidas no cambian de sitio al clasificarlas: se quedan en el orden
+  del enunciado, y lo que se ordena es el balance de debajo.
 
   Es un dibujo, no la página de verdad: no tiene JavaScript, los
   desplegables no se despliegan y las cifras están escritas a mano.
-  Sirve para ver cómo se reparte la página antes de construirla.
   Se abre con doble clic.
 
   El caso es inventado (Papelería Rius, S.L.). "Clientes" está sin
   clasificar a propósito, para enseñar cómo avisa la web: mientras falte
-  una partida, el balance no cuadra.
+  una partida, el balance no cuadra. En el balance ordenado solo salen los
+  epígrafes con importe; las letras (A, B, C) salen siempre.
 -->
 <html lang="es">
 <head>
@@ -29,6 +40,7 @@
             --color-enlace: #2A6B7C;
             --color-aviso: #8A3B2E;
             --color-aviso-claro: #FBEFEC;
+            --color-bien: #3B6D11;
         }
 
         body {
@@ -41,7 +53,10 @@
         }
 
         .serifa { font-family: Georgia, serif; }
+        .importe { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .aviso { color: var(--color-aviso); }
 
+        /* La cabecera, como la de las fichas */
         .cabecera {
             display: flex;
             align-items: center;
@@ -53,16 +68,18 @@
         .cabecera a { color: var(--color-enlace); text-decoration: none; }
         .cabecera .actual { color: var(--color-tinta); border-bottom: 2px solid var(--color-enlace); }
 
+        /* El marco de la maqueta 1: tres columnas, como la wiki */
         .pagina {
             display: grid;
             grid-template-columns: 16em 1fr 16em;
         }
 
+        /* Izquierda: las vistas */
         .indice {
             background: var(--color-papel-claro);
             border-right: 1px solid var(--color-linea);
             padding: 1.2em 1em;
-            min-height: 80vh;
+            min-height: 90vh;
         }
         .titulillo {
             font-size: 0.75em;
@@ -78,34 +95,59 @@
             border-left: 2px solid var(--color-enlace);
         }
 
-        .centro { padding: 1.5em 2.5em; }
+        /* Centro: el cuerpo de la maqueta 2 */
+        .centro { padding: 1.5em 2.5em 3em; min-width: 0; }
         .migas { color: var(--color-enlace); font-size: 0.85em; }
-        h1 { font-family: Georgia, serif; font-weight: 400; font-size: 2em; margin: 0.2em 0; }
+        h1 { font-family: Georgia, serif; font-weight: 400; font-size: 2em; margin: 0.2em 0 0; }
         h1 b { font-weight: 700; }
         h1 span { color: var(--color-tinta-marron); }
+        .subtitulo { color: var(--color-tinta-suave); margin: 0 0 1em; }
 
+        h2 {
+            font-family: Georgia, serif;
+            font-weight: 400;
+            font-size: 1.3em;
+            margin: 1.6em 0 0.5em;
+            padding-bottom: 0.2em;
+            border-bottom: 1px solid var(--color-linea);
+            display: flex;
+            align-items: baseline;
+            gap: 0.5em;
+        }
+        h2 .numero { color: var(--color-tinta-suave); }
+        h2 .nota { margin-left: auto; font-family: system-ui, sans-serif; font-size: 0.65em; }
+
+        /* Las partidas: el nombre arriba y el epígrafe debajo, como en la 2 */
         table { width: 100%; border-collapse: collapse; }
-        th, td { padding: 0.45em 0.5em; border-bottom: 1px solid var(--color-linea); text-align: left; }
+        th, td { padding: 0.45em 0.5em; border-bottom: 1px solid var(--color-linea); text-align: left; vertical-align: top; }
         th { font-weight: 400; font-size: 0.85em; color: var(--color-tinta-suave); }
-        .importe { text-align: right; font-variant-numeric: tabular-nums; }
+        .epigrafe { display: block; font-size: 0.85em; color: var(--color-enlace); }
+        .consultar { color: var(--color-tinta-suave); font-size: 0.85em; margin-left: 0.4em; }
+        .pendiente td { background: var(--color-aviso-claro); }
+        .pendiente .epigrafe { color: var(--color-aviso); }
+        .acciones { margin-top: 0.8em; color: var(--color-enlace); }
 
-        .epigrafe {
-            font-size: 0.85em;
-            color: var(--color-enlace);
-            background: var(--color-papel-claro);
-            border: 1px solid var(--color-linea);
-            border-radius: 4px;
-            padding: 0.15em 0.5em;
-            white-space: nowrap;
+        /* El balance ordenado, en sus dos columnas enfrentadas */
+        .balance {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2em;
         }
-        .epigrafe.sin-clasificar {
-            color: var(--color-aviso);
-            background: var(--color-aviso-claro);
+        .lado-titulo { font-family: Georgia, serif; font-size: 1.1em; margin-bottom: 0.3em; }
+        .linea { display: flex; justify-content: space-between; gap: 1em; padding: 0.15em 0; }
+        .linea.letra { font-weight: 600; margin-top: 0.5em; }
+        .linea.romano { padding-left: 1em; color: var(--color-tinta-suave); }
+        .linea.romano span:first-child { color: var(--color-enlace); }
+        .linea.total {
+            border-top: 1px solid var(--color-tinta);
+            font-weight: 700;
+            margin-top: 0.6em;
+            padding-top: 0.3em;
         }
 
-        .acciones { margin-top: 1em; color: var(--color-enlace); }
-
+        /* Derecha: la ficha rápida del caso, siempre a la vista */
         .rapida { padding: 1.5em 1em; }
+        .pegada { position: sticky; top: 1em; }
         .caja {
             background: var(--color-papel-claro);
             border: 1px solid var(--color-linea);
@@ -115,7 +157,7 @@
         }
         .caja .titulillo { margin-top: 0; }
         .fila { display: flex; justify-content: space-between; }
-        .aviso { color: var(--color-aviso); }
+        .fila.separada { margin-top: 0.5em; padding-top: 0.5em; border-top: 1px solid var(--color-linea); }
     </style>
 </head>
 <body>
@@ -127,11 +169,12 @@
     </header>
 
     <div class="pagina">
-        <!-- Izquierda: las vistas del caso, como el árbol de las fichas -->
+        <!-- Izquierda: las vistas del caso, como el árbol de las fichas.
+             "Partidas" y "Balance ordenado" se juntan en "Clasificar",
+             porque ahora están en la misma pantalla. -->
         <nav class="indice">
             <p class="titulillo">El caso</p>
-            <div class="elegida">Partidas</div>
-            <div>Balance ordenado</div>
+            <div class="elegida">Clasificar</div>
             <p class="titulillo">Análisis</p>
             <div>Porcentajes</div>
             <div>Gráfico</div>
@@ -140,48 +183,77 @@
             <div>Origen y aplicación</div>
         </nav>
 
-        <!-- Centro: el trabajo de la vista elegida -->
+        <!-- Centro: partida → epígrafe -->
         <main class="centro">
-            <div class="migas">Analizador › Papelería Rius, S.L. › Partidas</div>
-            <h1><b>Partidas</b> <span>Papelería Rius, S.L.</span></h1>
-            <p style="color: var(--color-tinta-suave);">Coloca cada partida en su epígrafe del modelo de balance.</p>
+            <div class="migas">Analizador › Papelería Rius, S.L. › Clasificar</div>
+            <h1><b>Clasificar</b> <span>Papelería Rius, S.L.</span></h1>
+            <p class="subtitulo">Caso de ejemplo · 20X1 y 20X2 · <a href="#" style="color: var(--color-enlace);">Exportar</a> · <a href="#" style="color: var(--color-enlace);">Importar</a></p>
 
+            <h2><span class="numero">1</span> Partidas <span class="nota aviso">Queda 1 por clasificar</span></h2>
             <table>
-                <tr><th>Partida</th><th class="importe">20X1</th><th class="importe">20X2</th><th>Epígrafe</th></tr>
-                <tr><td>Terrenos y construcciones</td><td class="importe">30.000</td><td class="importe">30.000</td><td><span class="epigrafe">A) II. Inmovilizado material ▾</span></td></tr>
-                <tr><td>Maquinaria</td><td class="importe">12.000</td><td class="importe">15.000</td><td><span class="epigrafe">A) II. Inmovilizado material ▾</span></td></tr>
-                <tr><td>Amortización acumulada del inmovilizado material</td><td class="importe">−4.000</td><td class="importe">−6.000</td><td><span class="epigrafe">A) II. Inmovilizado material ▾</span></td></tr>
-                <tr><td>Mercaderías</td><td class="importe">8.000</td><td class="importe">9.500</td><td><span class="epigrafe">B) II. Existencias ▾</span></td></tr>
-                <tr><td>Clientes</td><td class="importe">6.500</td><td class="importe">7.200</td><td><span class="epigrafe sin-clasificar">Sin clasificar ▾</span></td></tr>
-                <tr><td>Bancos</td><td class="importe">2.500</td><td class="importe">1.800</td><td><span class="epigrafe">B) VII. Efectivo ▾</span></td></tr>
-                <tr><td>Capital social</td><td class="importe">25.000</td><td class="importe">25.000</td><td><span class="epigrafe">A-1) I. Capital ▾</span></td></tr>
-                <tr><td>Reservas</td><td class="importe">6.000</td><td class="importe">7.500</td><td><span class="epigrafe">A-1) III. Reservas ▾</span></td></tr>
-                <tr><td>Resultado del ejercicio</td><td class="importe">1.500</td><td class="importe">2.000</td><td><span class="epigrafe">A-1) VII. Resultado del ejercicio ▾</span></td></tr>
-                <tr><td>Deudas a l/p con entidades de crédito</td><td class="importe">12.000</td><td class="importe">10.000</td><td><span class="epigrafe">B) II. Deudas a largo plazo ▾</span></td></tr>
-                <tr><td>Proveedores</td><td class="importe">7.000</td><td class="importe">8.500</td><td><span class="epigrafe">C) V. Acreedores comerciales ▾</span></td></tr>
-                <tr><td>Deudas a c/p con entidades de crédito</td><td class="importe">3.500</td><td class="importe">4.500</td><td><span class="epigrafe">C) III. Deudas a corto plazo ▾</span></td></tr>
+                <tr><th>Partida y epígrafe</th><th class="importe">20X1</th><th class="importe">20X2</th></tr>
+                <tr><td>Terrenos y construcciones<span class="epigrafe">A) II. Inmovilizado material ▾ <span class="consultar">ver cuentas</span></span></td><td class="importe">30.000</td><td class="importe">30.000</td></tr>
+                <tr><td>Maquinaria<span class="epigrafe">A) II. Inmovilizado material ▾</span></td><td class="importe">12.000</td><td class="importe">15.000</td></tr>
+                <tr><td>Amortización acumulada del inmovilizado material<span class="epigrafe">A) II. Inmovilizado material ▾</span></td><td class="importe">−4.000</td><td class="importe">−6.000</td></tr>
+                <tr><td>Mercaderías<span class="epigrafe">B) II. Existencias ▾</span></td><td class="importe">8.000</td><td class="importe">9.500</td></tr>
+                <tr class="pendiente"><td>Clientes<span class="epigrafe">Elige su epígrafe ▾</span></td><td class="importe">6.500</td><td class="importe">7.200</td></tr>
+                <tr><td>Bancos<span class="epigrafe">B) VII. Efectivo y otros activos líquidos equivalentes ▾</span></td><td class="importe">2.500</td><td class="importe">1.800</td></tr>
+                <tr><td>Capital social<span class="epigrafe">A-1) I. Capital ▾</span></td><td class="importe">25.000</td><td class="importe">25.000</td></tr>
+                <tr><td>Reservas<span class="epigrafe">A-1) III. Reservas ▾</span></td><td class="importe">6.000</td><td class="importe">7.500</td></tr>
+                <tr><td>Resultado del ejercicio<span class="epigrafe">A-1) VII. Resultado del ejercicio ▾</span></td><td class="importe">1.500</td><td class="importe">2.000</td></tr>
+                <tr><td>Deudas a l/p con entidades de crédito<span class="epigrafe">B) II. Deudas a largo plazo ▾</span></td><td class="importe">12.000</td><td class="importe">10.000</td></tr>
+                <tr><td>Proveedores<span class="epigrafe">C) V. Acreedores comerciales y otras cuentas a pagar ▾</span></td><td class="importe">7.000</td><td class="importe">8.500</td></tr>
+                <tr><td>Deudas a c/p con entidades de crédito<span class="epigrafe">C) III. Deudas a corto plazo ▾</span></td><td class="importe">3.500</td><td class="importe">4.500</td></tr>
             </table>
             <div class="acciones">+ Añadir partida &nbsp;·&nbsp; + Añadir año</div>
+
+            <h2><span class="numero">2</span> Balance ordenado <span class="nota">Año <a href="#" style="color: var(--color-enlace);">20X2 ▾</a></span></h2>
+            <div class="balance">
+                <div>
+                    <div class="lado-titulo">Activo</div>
+                    <div class="linea letra"><span>A) Activo no corriente</span><span class="importe">39.000</span></div>
+                    <div class="linea romano"><span>II. Inmovilizado material</span><span class="importe">39.000</span></div>
+                    <div class="linea letra"><span>B) Activo corriente</span><span class="importe">11.300</span></div>
+                    <div class="linea romano"><span>II. Existencias</span><span class="importe">9.500</span></div>
+                    <div class="linea romano"><span>VII. Efectivo y otros activos líquidos equivalentes</span><span class="importe">1.800</span></div>
+                    <div class="linea total"><span>Total activo</span><span class="importe aviso">50.300</span></div>
+                </div>
+                <div>
+                    <div class="lado-titulo">Patrimonio neto y pasivo</div>
+                    <div class="linea letra"><span>A) Patrimonio neto</span><span class="importe">34.500</span></div>
+                    <div class="linea romano"><span>I. Capital</span><span class="importe">25.000</span></div>
+                    <div class="linea romano"><span>III. Reservas</span><span class="importe">7.500</span></div>
+                    <div class="linea romano"><span>VII. Resultado del ejercicio</span><span class="importe">2.000</span></div>
+                    <div class="linea letra"><span>B) Pasivo no corriente</span><span class="importe">10.000</span></div>
+                    <div class="linea romano"><span>II. Deudas a largo plazo</span><span class="importe">10.000</span></div>
+                    <div class="linea letra"><span>C) Pasivo corriente</span><span class="importe">13.000</span></div>
+                    <div class="linea romano"><span>III. Deudas a corto plazo</span><span class="importe">4.500</span></div>
+                    <div class="linea romano"><span>V. Acreedores comerciales y otras cuentas a pagar</span><span class="importe">8.500</span></div>
+                    <div class="linea total"><span>Total patrimonio neto y pasivo</span><span class="importe">57.500</span></div>
+                </div>
+            </div>
         </main>
 
-        <!-- Derecha: la ficha rápida del caso, siempre a la vista -->
+        <!-- Derecha: epígrafe → masa. Se queda pegada arriba al bajar
+             (position: sticky), para ver el cuadre mientras se clasifica. -->
         <aside class="rapida">
-            <div class="caja">
-                <p class="titulillo">Cuadre 20X2</p>
-                <div class="fila"><span>Activo</span><span>50.300</span></div>
-                <div class="fila"><span>PN y pasivo</span><span>57.500</span></div>
-                <div class="aviso" style="margin-top: 0.5em;">✗ No cuadra: faltan 7.200 en el activo</div>
-            </div>
-            <div class="caja">
-                <p class="titulillo">Masas 20X2</p>
-                <div class="fila"><span>Activo no corriente</span><span>39.000</span></div>
-                <div class="fila"><span>Existencias</span><span>9.500</span></div>
-                <div class="fila"><span>Realizable</span><span class="aviso">0</span></div>
-                <div class="fila"><span>Disponible</span><span>1.800</span></div>
-                <div class="fila"><span>Patrimonio neto</span><span>34.500</span></div>
-                <div class="fila"><span>Pasivo no corriente</span><span>10.000</span></div>
-                <div class="fila"><span>Pasivo corriente</span><span>13.000</span></div>
-                <div class="aviso" style="margin-top: 0.5em; font-size: 0.85em;">1 partida sin clasificar</div>
+            <div class="pegada">
+                <div class="caja">
+                    <p class="titulillo">Cuadre 20X2</p>
+                    <div class="fila"><span>Activo</span><span class="importe">50.300</span></div>
+                    <div class="fila"><span>PN y pasivo</span><span class="importe">57.500</span></div>
+                    <div class="aviso" style="margin-top: 0.5em;">✗ No cuadra: faltan 7.200 en el activo</div>
+                </div>
+                <div class="caja">
+                    <p class="titulillo">Masas 20X2</p>
+                    <div class="fila"><span>Activo no corriente</span><span class="importe">39.000</span></div>
+                    <div class="fila"><span>Existencias</span><span class="importe">9.500</span></div>
+                    <div class="fila"><span>Realizable</span><span class="importe aviso">0</span></div>
+                    <div class="fila"><span>Disponible</span><span class="importe">1.800</span></div>
+                    <div class="fila separada"><span>Patrimonio neto</span><span class="importe">34.500</span></div>
+                    <div class="fila"><span>Pasivo no corriente</span><span class="importe">10.000</span></div>
+                    <div class="fila"><span>Pasivo corriente</span><span class="importe">13.000</span></div>
+                </div>
             </div>
         </aside>
     </div>

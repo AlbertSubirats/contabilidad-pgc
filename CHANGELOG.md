@@ -12,6 +12,22 @@ El historial de **decisiones** y **cambios** del proyecto, con su *por qué*.
 
 ## 2026-12-07
 
+### Decisión · La maqueta del analizador, fusión de las dos
+**Qué:** idea de Albert: juntar el marco de la maqueta 1 (vistas a la
+izquierda, ficha rápida a la derecha) con el centro de la maqueta 2
+(apartados numerados uno debajo de otro). La vista "Clasificar" junta las
+partidas, que se quedan en el orden del enunciado, y el balance ordenado,
+debajo y en dos columnas. El cuadre y las masas se quedan pegados a la
+derecha al bajar. `docs/mockups/e-analyzer.html` se rehace con la fusión.
+**Por qué:** responde a otra pregunta de Albert, la de que las partidas se
+ordenen por masas a medida que se clasifican. Si la fila saltara de sitio
+al elegir su epígrafe, se perdería el punto por el que se iba (y el foco
+del teclado con ella). Así, la lista no se mueve y lo que se ordena es el
+balance de debajo. Además, cada columna enseña un nivel de la clasificación:
+el centro, partida → epígrafe; la derecha, epígrafe → masa. Comprobado a
+1366 píxeles: el balance en dos columnas cabe, y los nombres largos del
+modelo ocupan dos líneas sin molestar.
+
 ### Decisión · Los epígrafes del balance, también en la wiki
 **Qué:** idea de Albert: consultar las líneas del modelo de balance como se
 consultan las cuentas. Al mirarlo apareció que **el modelo del BOE dice, en
