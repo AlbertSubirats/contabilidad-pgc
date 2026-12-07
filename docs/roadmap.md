@@ -481,16 +481,62 @@ dentro los cuatro `.docx` de las lecciones.
 
 #### Paso A·1 · El modelo de balance, desde el BOE
 **Qué:** el parser saca del bloque `balance` del BOE el árbol del modelo
-normal (A) → I. → 1. → a)) y lo guarda en `data/balance-model.json`.
+normal (A) → I. → 1. → a)) y lo guarda en `data/balance-model.json`. De
+cada línea guarda también **las cuentas que la forman**, que el BOE da en
+su primera columna, separando las que suman de las que restan (las que van
+entre paréntesis).
 **Aprendes:** reutilizar `boe_reader.py`; montar un árbol a partir de una
-numeración.
+numeración; limpiar una columna irregular: subgrupos enteros ("44"),
+espacios sobrantes ("(2818 )"), líneas partidas en varias filas, epígrafes
+sin cuentas.
 **Compruebas:** el activo no corriente sale con sus siete epígrafes, del I
-al VII.
+al VII; "1. Clientes por ventas y prestaciones de servicios" suma la 430,
+431, 432, 435 y 436 y resta la 437, 490 y 4935.
 `feat: extraer el modelo de balance del BOE`
+
+> Esa columna es la **tabla de correspondencias cuenta → línea del balance**,
+> con el signo, que el paso 30 daba por pendiente de fuente. Está en el BOE.
 
 > Las líneas que añaden los modelos del Registro Mercantil ("Clientes... a
 > largo plazo / a corto plazo", "Reserva de capitalización") no están en el
 > BOE y no entran.
+
+### El modelo de balance en la wiki
+
+Idea de Albert: que los epígrafes se puedan consultar como las cuentas, con
+lo que ya hay (fichas, enlaces, tarjeta al pasar el ratón). Van en
+`index.html`, no solo en el analizador, para que la ficha de una cuenta
+diga dónde se presenta en el balance.
+
+#### Paso A·1 bis · La ficha de un epígrafe
+**Qué:** una ficha para cada línea del modelo: su nombre, de qué cuelga
+(migas de pan) y sus cuentas en dos apartados, las que suman y las que
+restan, con los números como enlaces a sus fichas. El enrutador aprende una
+ruta nueva para los epígrafes (por ejemplo `#balance/B.III.1`; la forma
+exacta se decide en el paso). **`#430` sigue igual:** solo los epígrafes
+llevan prefijo, y ningún enlace compartido se rompe.
+**Aprendes:** ampliar un enrutador sin romper lo que ya funciona.
+**Compruebas:** en la ficha de "1. Clientes por ventas y prestaciones de
+servicios", el 437 está entre las que restan y lleva a la ficha de la 437.
+`feat: añadir la ficha de los epígrafes del balance`
+
+#### Paso A·1 ter · De la cuenta a su epígrafe
+**Qué:** en la ficha rápida de una cuenta, una línea "En el balance" con el
+epígrafe (o los epígrafes) donde se presenta, como enlace.
+**Aprendes:** buscar al revés en unos datos; reconocer que una cuenta entra
+por su subgrupo (la 440 está en el "44" de "Deudores varios").
+**Compruebas:** la 430 lleva a "1. Clientes por ventas y prestaciones de
+servicios"; la 440, a "3. Deudores varios".
+`feat: enlazar cada cuenta con su epígrafe del balance`
+
+#### Paso A·1 quater · El modelo de balance en el árbol
+**Qué:** el margen izquierdo enseña también el modelo de balance, plegable,
+para llegar a cualquier epígrafe sin conocer su ruta. Cómo conviven el
+cuadro de cuentas y el modelo en el mismo margen se decide en el paso.
+`feat: añadir el modelo de balance al árbol`
+
+> **Pendiente, sin paso:** que el buscador de la cabecera encuentre también
+> los epígrafes.
 
 #### Paso A·2 · Las masas del análisis
 **Qué:** a qué masa va cada epígrafe: activo no corriente, existencias,
@@ -534,7 +580,10 @@ modelo de balance vacío.
 
 #### Paso A·6 · Clasificar
 **Qué:** un desplegable de epígrafe en cada partida. El balance ordenado se
-rellena solo, con sus totales, y avisa si cuadra o no cuadra.
+rellena solo, con sus totales, y avisa si cuadra o no cuadra. Junto al
+desplegable se puede consultar qué cuentas lleva el epígrafe elegido, con
+enlace a su ficha de la wiki: es consultar el PGC, no clasificar. La web no
+elige ni corrige.
 
 #### Paso A·7 · Guardar
 **Qué:** el caso se guarda en `localStorage` y sigue ahí al volver.
@@ -596,6 +645,9 @@ Esbozado. Se detalla al llegar.
 - **30.** La tabla de correspondencias cuenta → línea del balance. **Contempla
   desde el principio el signo** (las 28x y 29x restan) y las cuentas que cambian
   de lado según el saldo. Si esto se hace mal, hay que rehacerlo entero.
+  **Visto el 07/12/2026:** la tabla está en el BOE, en la primera columna
+  del modelo de balance, con el signo (entre paréntesis, las que restan). La
+  extrae el paso A·1.
 - **31.** El Balance de Situación, modelo normal.
 - **32.** La Cuenta de Pérdidas y Ganancias, modelo normal.
 - **33.** Asientos de regularización y de cierre.

@@ -12,6 +12,25 @@ El historial de **decisiones** y **cambios** del proyecto, con su *por qué*.
 
 ## 2026-12-07
 
+### Decisión · Los epígrafes del balance, también en la wiki
+**Qué:** idea de Albert: consultar las líneas del modelo de balance como se
+consultan las cuentas. Al mirarlo apareció que **el modelo del BOE dice, en
+cada línea, qué cuentas la forman**, con las que restan entre paréntesis
+(las amortizaciones y los deterioros). Entran tres pasos nuevos, del A·1 bis
+al A·1 quater: la ficha de cada epígrafe, la línea "En el balance" en la
+ficha rápida de cada cuenta, y el modelo en el árbol. El A·1 guarda también
+las cuentas de cada línea. En el A·6, junto al desplegable, se pueden
+consultar las cuentas del epígrafe.
+**Por qué:** reutiliza lo que ya funciona (fichas, enlaces, tarjeta al
+pasar el ratón) y une el buscador con el analizador. Todo sale de la fuente
+oficial. Se eligió ponerlo **también en la wiki**, y no solo en el
+analizador, para que la ficha de una cuenta diga dónde se presenta. Cuesta
+ampliar el enrutador, pero `#430` no cambia: solo los epígrafes llevan
+prefijo, y ningún enlace compartido se rompe. Consultar no es clasificar: en
+el analizador la web enseña el PGC, pero no elige ni corrige; la corrección
+automática sigue aparcada. De paso, la tabla de correspondencias del paso 30,
+que se daba por delicada, resulta estar en el BOE.
+
 ### Decisión · El analizador, con la estructura de la wiki
 **Qué:** entre dos maquetas, Albert elige la 1. La página del analizador se
 reparte en tres columnas, como la de las fichas: las vistas del caso a la
