@@ -12,6 +12,30 @@ El historial de **decisiones** y **cambios** del proyecto, con su *por qué*.
 
 ## 2026-12-07
 
+### Decisión · Que se vea de dónde sale cada masa
+**Qué:** Albert quiere que quede claro de dónde salen el realizable, el
+disponible y el resto de masas. De cuatro ideas, elige dos, y las quiere
+juntas. Después añade una tercera pieza. Entran tres pasos:
+- **A·2 bis, la ficha de cada masa** en la wiki: qué es, qué epígrafes la
+  forman y de qué lección sale.
+- **A·6 bis, iluminar el camino** en el analizador: una masa ilumina sus
+  epígrafes y sus partidas, una partida ilumina su epígrafe y su masa, y al
+  pulsar una masa se abre su ficha.
+- **A·8 bis, las masas de tu caso**: la primera vista del análisis, antes
+  de los porcentajes. Cada masa con su importe, el principio de su
+  explicación y sus partidas. Un paso propio y no dentro del A·9, para no
+  mezclar explicar con calcular. La explicación es el mismo texto de la
+  ficha, que se escribe una sola vez: si estuviera en dos sitios, un día
+  se cambiaría uno y el otro se quedaría viejo.
+Se quedaron fuera las llaves al lado del balance (lo que se agrupa se ve con
+la luz) y la tarjeta con la suma desglosada (la cubren la luz y la ficha).
+**Por qué:** juntas enseñan las dos cosas que hay que saber: cómo se forma
+una masa con tus cifras (la luz) y qué es (la ficha). Las masas no llevan
+colores, porque siete colores serían ruido y competirían con el azul y el
+ámbar del Debe y el Haber. **Ojo:** las masas no están en el BOE, salen del
+material del curso. Su texto se escribe de nuevo y lo revisa Albert contra
+la lección (`docs/lessons-plan.md`, sección 3).
+
 ### Decisión · La maqueta del analizador, fusión de las dos
 **Qué:** idea de Albert: juntar el marco de la maqueta 1 (vistas a la
 izquierda, ficha rápida a la derecha) con el centro de la maqueta 2

@@ -550,6 +550,24 @@ disponible.
 > **Se decide en este paso:** si se aceptan datos escritos a mano en `data/`.
 > Hasta ahora todo lo que hay ahí lo genera un script a partir de `sources/`.
 
+#### Paso A·2 bis · La ficha de cada masa
+**Qué:** idea de Albert. Una ficha en la wiki para cada una de las siete
+masas, como las de las cuentas y los epígrafes: qué es, explicado con
+palabras propias a partir de la lección 1; qué epígrafes la forman, como
+enlaces; y de qué lección y apartado sale. La ficha de un epígrafe dice,
+además, a qué masa pertenece.
+**Aprendes:** que un texto escrito a mano también es un dato, y por eso
+lleva su origen.
+**Compruebas:** desde la ficha de "Realizable" llegas a "III. Deudores
+comerciales y otras cuentas a cobrar", y desde ese epígrafe vuelves al
+realizable.
+`feat: añadir la ficha de cada masa`
+
+> **Ojo, contenido:** las masas no están en el BOE (el modelo llega hasta
+> "B) Activo corriente" y sus epígrafes). Salen del material del curso, y
+> las reglas de `docs/lessons-plan.md` mandan: no se copia el texto, se
+> escribe de nuevo, y Albert lo revisa contra la lección antes del commit.
+
 #### Paso A·3 · La forma de un caso
 **Qué:** una empresa, sus años y sus partidas (nombre, importe de cada año
 y el epígrafe que le pone Albert). Sin interfaz: solo los datos y las
@@ -596,6 +614,24 @@ elige ni corrige.
 > clasifica es el balance, no la lista. Así, el centro enseña partida →
 > epígrafe y la ficha rápida, epígrafe → masa.
 
+#### Paso A·6 bis · Iluminar el camino
+**Qué:** idea de Albert, para que quede claro de dónde sale cada masa. Al
+pasar el ratón (o llegar con el teclado) por una masa de la ficha rápida,
+se iluminan sus epígrafes en el balance ordenado y sus partidas en la
+lista. Al revés también: una partida ilumina su epígrafe y su masa
+(*Clientes → B) III. Deudores comerciales → Realizable*). Al pulsar una
+masa se abre su ficha de la wiki (paso A·2 bis).
+**Aprendes:** guardar en el HTML a qué pertenece cada cosa (atributos
+`data-`) y buscar por ese atributo; reutilizar lo del paso 20·11
+(escuchar en el `document` y mirar de dónde venía el evento).
+**Compruebas:** al pasar por "Realizable" se iluminan "III. Deudores
+comerciales..." y la partida "Clientes", y nada más.
+`feat: iluminar el camino de cada partida hasta su masa`
+
+> Las masas **no llevan colores**: siete colores nuevos serían ruido y
+> competirían con el azul y el ámbar, que en esta web quieren decir Debe y
+> Haber. La luz es un sombreado de papel más oscuro.
+
 #### Paso A·7 · Guardar
 **Qué:** el caso se guarda en `localStorage` y sigue ahí al volver.
 
@@ -604,6 +640,22 @@ elige ni corrige.
 o pasárselo a un compañero.
 
 ### El análisis del balance (lección 2)
+
+#### Paso A·8 bis · Las masas de tu caso
+**Qué:** idea de Albert. La primera vista del análisis, antes de calcular
+nada: cada masa del caso con su importe, el principio de su explicación y
+las partidas que la forman (*Realizable · 7.200 · Clientes 7.200 → B) III.
+Deudores comerciales*). La explicación **no se escribe otra vez**: es el
+mismo texto de la ficha de la masa (paso A·2 bis), con un enlace para leer
+el resto. Las partidas se iluminan como en el paso A·6 bis.
+**Aprendes:** que un texto tenga un solo sitio y se use en varios.
+**Compruebas:** el texto del realizable es el mismo en la vista y en su
+ficha, y al cambiar la clasificación de "Clientes", la vista cambia.
+`feat: explicar las masas del caso`
+
+> La ficha (A·2 bis) explica qué es una masa en general, y es de consulta.
+> Esta vista enseña las masas **de tu caso**. Va antes de los porcentajes:
+> primero se entiende qué es cada masa y después se ve cuánto pesa.
 
 - **A·9.** Las masas y sus porcentajes (análisis vertical).
 - **A·10.** El gráfico del balance en bloques, en SVG.
