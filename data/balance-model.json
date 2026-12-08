@@ -1,0 +1,1378 @@
+[
+  {
+    "plan": "pgc-general",
+    "id": "activo.A",
+    "padre": null,
+    "nombre": "A) ACTIVO NO CORRIENTE",
+    "suman": [],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.A.I",
+    "padre": "activo.A",
+    "nombre": "I. Inmovilizado intangible.",
+    "suman": [],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.A.I.1",
+    "padre": "activo.A.I",
+    "nombre": "1. Desarrollo.",
+    "suman": [
+      "201"
+    ],
+    "restan": [
+      "2801",
+      "2901"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.A.I.2",
+    "padre": "activo.A.I",
+    "nombre": "2. Concesiones.",
+    "suman": [
+      "202"
+    ],
+    "restan": [
+      "2802",
+      "2902"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.A.I.3",
+    "padre": "activo.A.I",
+    "nombre": "3. Patentes, licencias, marcas y similares.",
+    "suman": [
+      "203"
+    ],
+    "restan": [
+      "2803",
+      "2903"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.A.I.4",
+    "padre": "activo.A.I",
+    "nombre": "4. Fondo de comercio.",
+    "suman": [
+      "204"
+    ],
+    "restan": [
+      "2804"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.A.I.5",
+    "padre": "activo.A.I",
+    "nombre": "5. Aplicaciones informáticas.",
+    "suman": [
+      "206"
+    ],
+    "restan": [
+      "2806",
+      "2906"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.A.I.6",
+    "padre": "activo.A.I",
+    "nombre": "6. Otro inmovilizado intangible.",
+    "suman": [
+      "205",
+      "209"
+    ],
+    "restan": [
+      "2805",
+      "2905"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.A.II",
+    "padre": "activo.A",
+    "nombre": "II. Inmovilizado material.",
+    "suman": [],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.A.II.1",
+    "padre": "activo.A.II",
+    "nombre": "1. Terrenos y construcciones.",
+    "suman": [
+      "210",
+      "211"
+    ],
+    "restan": [
+      "2811",
+      "2910",
+      "2911"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.A.II.2",
+    "padre": "activo.A.II",
+    "nombre": "2. Instalaciones técnicas, y otro inmovilizado material.",
+    "suman": [
+      "212",
+      "213",
+      "214",
+      "215",
+      "216",
+      "217",
+      "218",
+      "219"
+    ],
+    "restan": [
+      "2812",
+      "2813",
+      "2814",
+      "2815",
+      "2816",
+      "2817",
+      "2818",
+      "2819",
+      "2912",
+      "2913",
+      "2914",
+      "2915",
+      "2916",
+      "2917",
+      "2918",
+      "2919"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.A.II.3",
+    "padre": "activo.A.II",
+    "nombre": "3. Inmovilizado en curso y anticipos.",
+    "suman": [
+      "23"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.A.III",
+    "padre": "activo.A",
+    "nombre": "III. Inversiones inmobiliarias.",
+    "suman": [],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.A.III.1",
+    "padre": "activo.A.III",
+    "nombre": "1. Terrenos.",
+    "suman": [
+      "220"
+    ],
+    "restan": [
+      "2920"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.A.III.2",
+    "padre": "activo.A.III",
+    "nombre": "2. Construcciones.",
+    "suman": [
+      "221"
+    ],
+    "restan": [
+      "282",
+      "2921"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.A.IV",
+    "padre": "activo.A",
+    "nombre": "IV. Inversiones en empresas del grupo y asociadas a largo plazo.",
+    "suman": [],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.A.IV.1",
+    "padre": "activo.A.IV",
+    "nombre": "1. Instrumentos de patrimonio.",
+    "suman": [
+      "2403",
+      "2404"
+    ],
+    "restan": [
+      "2493",
+      "2494",
+      "293"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.A.IV.2",
+    "padre": "activo.A.IV",
+    "nombre": "2. Créditos a empresas.",
+    "suman": [
+      "2423",
+      "2424"
+    ],
+    "restan": [
+      "2953",
+      "2954"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.A.IV.3",
+    "padre": "activo.A.IV",
+    "nombre": "3. Valores representativos de deuda.",
+    "suman": [
+      "2413",
+      "2414"
+    ],
+    "restan": [
+      "2943",
+      "2944"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.A.IV.4",
+    "padre": "activo.A.IV",
+    "nombre": "4. Derivados.",
+    "suman": [],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.A.IV.5",
+    "padre": "activo.A.IV",
+    "nombre": "5. Otros activos financieros.",
+    "suman": [],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.A.V",
+    "padre": "activo.A",
+    "nombre": "V. Inversiones financieras a largo plazo.",
+    "suman": [],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.A.V.1",
+    "padre": "activo.A.V",
+    "nombre": "1. Instrumentos de patrimonio.",
+    "suman": [
+      "2405",
+      "250"
+    ],
+    "restan": [
+      "2495",
+      "259"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.A.V.2",
+    "padre": "activo.A.V",
+    "nombre": "2. Créditos a terceros",
+    "suman": [
+      "2425",
+      "252",
+      "253",
+      "254"
+    ],
+    "restan": [
+      "2955",
+      "298"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.A.V.3",
+    "padre": "activo.A.V",
+    "nombre": "3. Valores representativos de deuda",
+    "suman": [
+      "2415",
+      "251"
+    ],
+    "restan": [
+      "2945",
+      "297"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.A.V.4",
+    "padre": "activo.A.V",
+    "nombre": "4. Derivados.",
+    "suman": [
+      "255"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.A.V.5",
+    "padre": "activo.A.V",
+    "nombre": "5. Otros activos financieros.",
+    "suman": [
+      "258",
+      "26"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.A.VI",
+    "padre": "activo.A",
+    "nombre": "VI. Activos por impuesto diferido.",
+    "suman": [
+      "474"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B",
+    "padre": null,
+    "nombre": "B) ACTIVO CORRIENTE",
+    "suman": [],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.I",
+    "padre": "activo.B",
+    "nombre": "I. Activos no corrientes mantenidos para la venta.",
+    "suman": [
+      "580",
+      "581",
+      "582",
+      "583",
+      "584"
+    ],
+    "restan": [
+      "599"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.II",
+    "padre": "activo.B",
+    "nombre": "II. Existencias.",
+    "suman": [],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.II.1",
+    "padre": "activo.B.II",
+    "nombre": "1. Comerciales.",
+    "suman": [
+      "30"
+    ],
+    "restan": [
+      "390"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.II.2",
+    "padre": "activo.B.II",
+    "nombre": "2. Materias primas y otros aprovisionamientos.",
+    "suman": [
+      "31",
+      "32"
+    ],
+    "restan": [
+      "391",
+      "392"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.II.3",
+    "padre": "activo.B.II",
+    "nombre": "3. Productos en curso.",
+    "suman": [
+      "33",
+      "34"
+    ],
+    "restan": [
+      "393",
+      "394"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.II.4",
+    "padre": "activo.B.II",
+    "nombre": "4. Productos terminados.",
+    "suman": [
+      "35"
+    ],
+    "restan": [
+      "395"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.II.5",
+    "padre": "activo.B.II",
+    "nombre": "5. Subproductos, residuos y materiales recuperados.",
+    "suman": [
+      "36"
+    ],
+    "restan": [
+      "396"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.II.6",
+    "padre": "activo.B.II",
+    "nombre": "6. Anticipos a proveedores",
+    "suman": [
+      "407"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.III",
+    "padre": "activo.B",
+    "nombre": "III. Deudores comerciales y otras cuentas a cobrar.",
+    "suman": [],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.III.1",
+    "padre": "activo.B.III",
+    "nombre": "1. Clientes por ventas y prestaciones de servicios.",
+    "suman": [
+      "430",
+      "431",
+      "432",
+      "435",
+      "436"
+    ],
+    "restan": [
+      "437",
+      "490",
+      "4935"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.III.2",
+    "padre": "activo.B.III",
+    "nombre": "2. Clientes, empresas del grupo y asociadas.",
+    "suman": [
+      "433",
+      "434"
+    ],
+    "restan": [
+      "4933",
+      "4934"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.III.3",
+    "padre": "activo.B.III",
+    "nombre": "3. Deudores varios.",
+    "suman": [
+      "44"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.III.4",
+    "padre": "activo.B.III",
+    "nombre": "4. Personal.",
+    "suman": [
+      "460",
+      "544"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.III.5",
+    "padre": "activo.B.III",
+    "nombre": "5. Activos por impuesto corriente.",
+    "suman": [
+      "4709"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.III.6",
+    "padre": "activo.B.III",
+    "nombre": "6. Otros créditos con las Administraciones Públicas.",
+    "suman": [
+      "4700",
+      "4708",
+      "471",
+      "472"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.III.7",
+    "padre": "activo.B.III",
+    "nombre": "7. Accionistas (socios) por desembolsos exigidos",
+    "suman": [
+      "5580"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.IV",
+    "padre": "activo.B",
+    "nombre": "IV. Inversiones en empresas del grupo y asociadas a corto plazo.",
+    "suman": [],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.IV.1",
+    "padre": "activo.B.IV",
+    "nombre": "1. Instrumentos de patrimonio.",
+    "suman": [
+      "5303",
+      "5304"
+    ],
+    "restan": [
+      "5393",
+      "5394",
+      "593"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.IV.2",
+    "padre": "activo.B.IV",
+    "nombre": "2. Créditos a empresas.",
+    "suman": [
+      "5323",
+      "5324",
+      "5343",
+      "5344"
+    ],
+    "restan": [
+      "5953",
+      "5954"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.IV.3",
+    "padre": "activo.B.IV",
+    "nombre": "3. Valores representativos de deuda.",
+    "suman": [
+      "5313",
+      "5314",
+      "5333",
+      "5334"
+    ],
+    "restan": [
+      "5943",
+      "5944"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.IV.4",
+    "padre": "activo.B.IV",
+    "nombre": "4. Derivados.",
+    "suman": [],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.IV.5",
+    "padre": "activo.B.IV",
+    "nombre": "5. Otros activos financieros.",
+    "suman": [
+      "5353",
+      "5354",
+      "5523",
+      "5524"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.V",
+    "padre": "activo.B",
+    "nombre": "V. Inversiones financieras a corto plazo.",
+    "suman": [],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.V.1",
+    "padre": "activo.B.V",
+    "nombre": "1. Instrumentos de patrimonio.",
+    "suman": [
+      "5305",
+      "540"
+    ],
+    "restan": [
+      "5395",
+      "549"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.V.2",
+    "padre": "activo.B.V",
+    "nombre": "2. Créditos a empresas",
+    "suman": [
+      "5325",
+      "5345",
+      "542",
+      "543",
+      "547"
+    ],
+    "restan": [
+      "5955",
+      "598"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.V.3",
+    "padre": "activo.B.V",
+    "nombre": "3. Valores representativos de deuda.",
+    "suman": [
+      "5315",
+      "5335",
+      "541",
+      "546"
+    ],
+    "restan": [
+      "5945",
+      "597"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.V.4",
+    "padre": "activo.B.V",
+    "nombre": "4. Derivados.",
+    "suman": [
+      "5590",
+      "5593"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.V.5",
+    "padre": "activo.B.V",
+    "nombre": "5. Otros activos financieros.",
+    "suman": [
+      "5355",
+      "545",
+      "548",
+      "551",
+      "5525",
+      "565",
+      "566"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.VI",
+    "padre": "activo.B",
+    "nombre": "VI. Periodificaciones a corto plazo.",
+    "suman": [
+      "480",
+      "567"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.VII",
+    "padre": "activo.B",
+    "nombre": "VII. Efectivo y otros activos líquidos equivalentes.",
+    "suman": [],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.VII.1",
+    "padre": "activo.B.VII",
+    "nombre": "1. Tesorería.",
+    "suman": [
+      "570",
+      "571",
+      "572",
+      "573",
+      "574",
+      "575"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "activo.B.VII.2",
+    "padre": "activo.B.VII",
+    "nombre": "2. Otros activos líquidos equivalentes.",
+    "suman": [
+      "576"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.A",
+    "padre": null,
+    "nombre": "A) PATRIMONIO NETO",
+    "suman": [],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.A.A-1",
+    "padre": "pasivo.A",
+    "nombre": "A-1) Fondos propios.",
+    "suman": [],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.A.A-1.I",
+    "padre": "pasivo.A.A-1",
+    "nombre": "I. Capital.",
+    "suman": [],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.A.A-1.I.1",
+    "padre": "pasivo.A.A-1.I",
+    "nombre": "1. Capital escriturado.",
+    "suman": [
+      "100",
+      "101",
+      "102"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.A.A-1.I.2",
+    "padre": "pasivo.A.A-1.I",
+    "nombre": "2. (Capital no exigido).",
+    "suman": [],
+    "restan": [
+      "1030",
+      "1040"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.A.A-1.II",
+    "padre": "pasivo.A.A-1",
+    "nombre": "II. Prima de emisión.",
+    "suman": [
+      "110"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.A.A-1.III",
+    "padre": "pasivo.A.A-1",
+    "nombre": "III. Reservas.",
+    "suman": [],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.A.A-1.III.1",
+    "padre": "pasivo.A.A-1.III",
+    "nombre": "1. Legal y estatutarias.",
+    "suman": [
+      "112",
+      "1141"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.A.A-1.III.2",
+    "padre": "pasivo.A.A-1.III",
+    "nombre": "2. Otras reservas.",
+    "suman": [
+      "113",
+      "1140",
+      "1142",
+      "1143",
+      "1144",
+      "115",
+      "119"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.A.A-1.IV",
+    "padre": "pasivo.A.A-1",
+    "nombre": "IV. (Acciones y participaciones en patrimonio propias).",
+    "suman": [],
+    "restan": [
+      "108",
+      "109"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.A.A-1.V",
+    "padre": "pasivo.A.A-1",
+    "nombre": "V. Resultados de ejercicios anteriores.",
+    "suman": [],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.A.A-1.V.1",
+    "padre": "pasivo.A.A-1.V",
+    "nombre": "1. Remanente.",
+    "suman": [
+      "120"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.A.A-1.V.2",
+    "padre": "pasivo.A.A-1.V",
+    "nombre": "2. (Resultados negativos de ejercicios anteriores).",
+    "suman": [],
+    "restan": [
+      "121"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.A.A-1.VI",
+    "padre": "pasivo.A.A-1",
+    "nombre": "VI. Otras aportaciones de socios.",
+    "suman": [
+      "118"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.A.A-1.VII",
+    "padre": "pasivo.A.A-1",
+    "nombre": "VII. Resultado del ejercicio.",
+    "suman": [
+      "129"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.A.A-1.VIII",
+    "padre": "pasivo.A.A-1",
+    "nombre": "VIII. (Dividendo a cuenta).",
+    "suman": [],
+    "restan": [
+      "557"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.A.A-1.IX",
+    "padre": "pasivo.A.A-1",
+    "nombre": "IX. Otros instrumentos de patrimonio neto.",
+    "suman": [
+      "111"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.A.A-2",
+    "padre": "pasivo.A",
+    "nombre": "A-2) Ajustes por cambios de valor.",
+    "suman": [],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.A.A-2.I",
+    "padre": "pasivo.A.A-2",
+    "nombre": "I. Activos financieros a valor razonable con cambios en el patrimonio neto.",
+    "suman": [
+      "133"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.A.A-2.II",
+    "padre": "pasivo.A.A-2",
+    "nombre": "II. Operaciones de cobertura.",
+    "suman": [
+      "1340"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.A.A-2.III",
+    "padre": "pasivo.A.A-2",
+    "nombre": "III. Otros.",
+    "suman": [
+      "137"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.A.A-3",
+    "padre": "pasivo.A",
+    "nombre": "A-3) Subvenciones, donaciones y legados recibidos.",
+    "suman": [
+      "130",
+      "131",
+      "132"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.B",
+    "padre": null,
+    "nombre": "B) PASIVO NO CORRIENTE",
+    "suman": [],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.B.I",
+    "padre": "pasivo.B",
+    "nombre": "I. Provisiones a largo plazo.",
+    "suman": [],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.B.I.1",
+    "padre": "pasivo.B.I",
+    "nombre": "1. Obligaciones por prestaciones a largo plazo al personal.",
+    "suman": [
+      "140"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.B.I.2",
+    "padre": "pasivo.B.I",
+    "nombre": "2. Actuaciones medioambientales.",
+    "suman": [
+      "145"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.B.I.3",
+    "padre": "pasivo.B.I",
+    "nombre": "3. Provisiones por reestructuración.",
+    "suman": [
+      "146"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.B.I.4",
+    "padre": "pasivo.B.I",
+    "nombre": "4. Otras provisiones.",
+    "suman": [
+      "141",
+      "142",
+      "143",
+      "147"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.B.II",
+    "padre": "pasivo.B",
+    "nombre": "II. Deudas a largo plazo.",
+    "suman": [],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.B.II.1",
+    "padre": "pasivo.B.II",
+    "nombre": "1. Obligaciones y otros valores negociables.",
+    "suman": [
+      "177",
+      "178",
+      "179"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.B.II.2",
+    "padre": "pasivo.B.II",
+    "nombre": "2. Deudas con entidades de crédito.",
+    "suman": [
+      "1605",
+      "170"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.B.II.3",
+    "padre": "pasivo.B.II",
+    "nombre": "3. Acreedores por arrendamiento financiero.",
+    "suman": [
+      "1625",
+      "174"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.B.II.4",
+    "padre": "pasivo.B.II",
+    "nombre": "4. Derivados.",
+    "suman": [
+      "176"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.B.II.5",
+    "padre": "pasivo.B.II",
+    "nombre": "5. Otros pasivos financieros.",
+    "suman": [
+      "1615",
+      "1635",
+      "171",
+      "172",
+      "173",
+      "175",
+      "180",
+      "185",
+      "189"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.B.III",
+    "padre": "pasivo.B",
+    "nombre": "III. Deudas con empresas del grupo y asociadas a largo plazo.",
+    "suman": [
+      "1603",
+      "1604",
+      "1613",
+      "1614",
+      "1623",
+      "1624",
+      "1633",
+      "1634"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.B.IV",
+    "padre": "pasivo.B",
+    "nombre": "IV. Pasivos por impuesto diferido.",
+    "suman": [
+      "479"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.B.V",
+    "padre": "pasivo.B",
+    "nombre": "V. Periodificaciones a largo plazo.",
+    "suman": [
+      "181"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.C",
+    "padre": null,
+    "nombre": "C) PASIVO CORRIENTE",
+    "suman": [],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.C.I",
+    "padre": "pasivo.C",
+    "nombre": "I. Pasivos vinculados con activos no corrientes mantenidos para la venta.",
+    "suman": [
+      "585",
+      "586",
+      "587",
+      "588",
+      "589"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.C.II",
+    "padre": "pasivo.C",
+    "nombre": "II. Provisiones a corto plazo.",
+    "suman": [
+      "499",
+      "529"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.C.III",
+    "padre": "pasivo.C",
+    "nombre": "III. Deudas a corto plazo.",
+    "suman": [],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.C.III.1",
+    "padre": "pasivo.C.III",
+    "nombre": "1. Obligaciones y otros valores negociables.",
+    "suman": [
+      "500",
+      "501",
+      "505",
+      "506"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.C.III.2",
+    "padre": "pasivo.C.III",
+    "nombre": "2. Deudas con entidades de crédito.",
+    "suman": [
+      "5105",
+      "520",
+      "527"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.C.III.3",
+    "padre": "pasivo.C.III",
+    "nombre": "3. Acreedores por arrendamiento financiero.",
+    "suman": [
+      "5125",
+      "524"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.C.III.4",
+    "padre": "pasivo.C.III",
+    "nombre": "4. Derivados.",
+    "suman": [
+      "5595",
+      "5598"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.C.III.5",
+    "padre": "pasivo.C.III",
+    "nombre": "5. Otros pasivos financieros.",
+    "suman": [
+      "194",
+      "509",
+      "5115",
+      "5135",
+      "5145",
+      "521",
+      "522",
+      "523",
+      "525",
+      "526",
+      "528",
+      "551",
+      "5525",
+      "555",
+      "5565",
+      "5566",
+      "560",
+      "561",
+      "569"
+    ],
+    "restan": [
+      "1034",
+      "1044",
+      "190",
+      "192"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.C.IV",
+    "padre": "pasivo.C",
+    "nombre": "IV. Deudas con empresas del grupo y asociadas a corto plazo.",
+    "suman": [
+      "5103",
+      "5104",
+      "5113",
+      "5114",
+      "5123",
+      "5124",
+      "5133",
+      "5134",
+      "5143",
+      "5144",
+      "5523",
+      "5524",
+      "5563",
+      "5564"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.C.V",
+    "padre": "pasivo.C",
+    "nombre": "V. Acreedores comerciales y otras cuentas a pagar.",
+    "suman": [],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.C.V.1",
+    "padre": "pasivo.C.V",
+    "nombre": "1. Proveedores",
+    "suman": [
+      "400",
+      "401",
+      "405"
+    ],
+    "restan": [
+      "406"
+    ]
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.C.V.2",
+    "padre": "pasivo.C.V",
+    "nombre": "2. Proveedores, empresas del grupo y asociadas.",
+    "suman": [
+      "403",
+      "404"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.C.V.3",
+    "padre": "pasivo.C.V",
+    "nombre": "3. Acreedores varios.",
+    "suman": [
+      "41"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.C.V.4",
+    "padre": "pasivo.C.V",
+    "nombre": "4. Personal (remuneraciones pendientes de pago).",
+    "suman": [
+      "465",
+      "466"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.C.V.5",
+    "padre": "pasivo.C.V",
+    "nombre": "5. Pasivos por impuesto corriente.",
+    "suman": [
+      "4752"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.C.V.6",
+    "padre": "pasivo.C.V",
+    "nombre": "6. Otras deudas con las Administraciones Públicas.",
+    "suman": [
+      "4750",
+      "4751",
+      "4758",
+      "476",
+      "477"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.C.V.7",
+    "padre": "pasivo.C.V",
+    "nombre": "7. Anticipos de clientes.",
+    "suman": [
+      "438"
+    ],
+    "restan": []
+  },
+  {
+    "plan": "pgc-general",
+    "id": "pasivo.C.VI",
+    "padre": "pasivo.C",
+    "nombre": "VI. Periodificaciones a corto plazo.",
+    "suman": [
+      "485",
+      "568"
+    ],
+    "restan": []
+  }
+]

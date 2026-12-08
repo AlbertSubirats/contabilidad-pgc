@@ -10,6 +10,44 @@ El historial de **decisiones** y **cambios** del proyecto, con su *por qué*.
 
 ---
 
+## 2026-12-08
+
+### Cambio · Paso A·1: el modelo de balance, desde el BOE
+**Qué:** `tools/balance_parser.py` lee la tabla del bloque `balance` del BOE
+y guarda en `data/balance-model.json` los 117 epígrafes del modelo normal.
+De cada uno guarda su `id` (`activo.B.III.1`), su `padre`, su nombre tal
+como lo escribe el BOE y sus cuentas en dos listas: `suman` y `restan` (las
+que el BOE pone entre paréntesis). Se ejecuta con
+`python tools/balance_parser.py`.
+**Decisiones del paso:**
+- **Un fichero propio**, y no dentro de `parser.py`: el balance es otro
+  tema, y los dos ficheros comparten `boe_reader.py` sin repetir nada.
+- **Una lista plana en la que cada epígrafe dice quién es su padre**, como
+  `accounts.json`. Sigue siendo un árbol y se recorre con un `for`, lo que
+  facilitará buscar al revés (de la cuenta a su epígrafe) en el A·1 ter.
+  El `id` empieza por `activo` o `pasivo` porque hay una `A)` en cada lado.
+- **Los subgrupos se guardan tal cual** ("44" en "3. Deudores varios"):
+  es lo que dice el BOE, y abrirlos en cuentas es trabajo de otro paso.
+- **Las cuentas se buscan como números, no partiendo por las comas**: al
+  BOE le faltan comas ("5524" y "5563" van separadas por un salto de línea)
+  y le sobra alguna ("(598),").
+- **El padre es el último epígrafe del nivel más cercano por encima**, y
+  no "el del nivel de arriba": en el patrimonio neto hay un nivel más
+  (`A) → A-1) → I.`) que en el resto del balance.
+**Corrección de la hoja de ruta:** la comprobación decía que el activo no
+corriente tiene siete epígrafes, del I al VII. En el BOE tiene seis. El VII,
+"Deudores comerciales no corrientes", no está en el modelo: la norma 8 de
+elaboración de las cuentas anuales dice que se crea solo cuando hay clientes
+con vencimiento superior al ciclo de explotación.
+**Visto por el camino, para los pasos siguientes:** cuatro cuentas están en
+un epígrafe del activo y en otro del pasivo (551, 5523, 5524 y 5525), según
+su saldo. Y tres epígrafes no tienen cuentas en el BOE: los "4. Derivados"
+de los grupos IV del activo (no corriente y corriente) y "5. Otros activos
+financieros" del IV del no corriente.
+**Por qué:** el BOE ya trae la tabla de correspondencias entre cuentas y
+líneas del balance, con su signo. Es la base de las fichas de epígrafe de
+la wiki (A·1 bis a quater) y de la clasificación del analizador.
+
 ## 2026-12-07
 
 ### Cambio · Paso A·0: el material del curso, fuera de git

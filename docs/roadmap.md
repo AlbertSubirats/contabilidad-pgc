@@ -489,8 +489,9 @@ entre paréntesis).
 numeración; limpiar una columna irregular: subgrupos enteros ("44"),
 espacios sobrantes ("(2818 )"), líneas partidas en varias filas, epígrafes
 sin cuentas.
-**Compruebas:** el activo no corriente sale con sus siete epígrafes, del I
-al VII; "1. Clientes por ventas y prestaciones de servicios" suma la 430,
+**Compruebas:** el activo no corriente sale con sus seis epígrafes, del I
+al VI (el VII, "Deudores comerciales no corrientes", no está en el modelo:
+la norma 8 de elaboración dice que se crea solo si hace falta); "1. Clientes por ventas y prestaciones de servicios" suma la 430,
 431, 432, 435 y 436 y resta la 437, 490 y 4935.
 `feat: extraer el modelo de balance del BOE`
 
