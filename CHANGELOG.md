@@ -10,6 +10,49 @@ El historial de **decisiones** y **cambios** del proyecto, con su *por qué*.
 
 ---
 
+## 2026-12-09
+
+### Cambio · Paso A·1 bis: la ficha de un epígrafe del balance
+**Qué:** la web carga `data/balance-model.json` y enseña una ficha para cada
+epígrafe en `#balance/<id>`, por ejemplo `#balance/activo.B.III.1`. La
+ficha lleva las migas de pan (el lado del balance, sin enlace, y los
+epígrafes de encima), el nombre como título y, según el epígrafe, los
+epígrafes de debajo ("Se compone de"), las cuentas que suman y las que
+restan, o el aviso "El BOE no asigna cuentas a este epígrafe.". Cada cuenta
+va como en el árbol (código y nombre), lleva a su ficha y saca la tarjeta
+al pasar el ratón.
+**Decisiones del paso:**
+- **La ruta lleva el `id` entero, con el lado:** `#balance/activo.B.III.1`
+  y no `#balance/B.III.1`, como proponía la hoja de ruta. Hay una `A)` en
+  cada lado del balance y, sin el lado, `#balance/A.I` no sabría cuál es.
+- **El enrutador mira primero el prefijo `balance/`.** Las cuentas no
+  llevan prefijo, así que `#430` y todos los enlaces que ya existían
+  siguen igual.
+- **"Se compone de", aunque la hoja de ruta no lo pedía:** sin él, los
+  epígrafes que solo agrupan a otros ("III. Deudores comerciales...")
+  saldrían vacíos, y las migas llevarían a fichas sin nada.
+- **El aviso solo sale si no hay ni hijos ni cuentas.** Pasa en tres
+  epígrafes ("4. Derivados." de los dos grupos IV del activo, y "5. Otros
+  activos financieros." del no corriente). Si algo no está en la fuente,
+  se dice. Ningún epígrafe tiene a la vez hijos y cuentas.
+- **Cada cuenta, con su nombre y no solo con el número,** reutilizando
+  `crearEnlaceDelArbol`: una lista de cifras sueltas se estudia mal. Los
+  nombres salen de `accounts.json`, que es texto del BOE, y los subgrupos
+  ("44 DEUDORES VARIOS") se ven con la inicial en mayúscula, como en el
+  árbol y en la ficha rápida.
+- **En una ficha de epígrafe, la ficha rápida se esconde y el árbol no
+  marca nada:** los dos son de las cuentas. Lo que el balance enseñe ahí
+  es trabajo del A·1 ter y del A·1 quater.
+- **Los títulos "Cuentas que suman" y "Cuentas que restan" van en el color
+  de la tinta, no en azul y ámbar:** esos colores quieren decir Debe y
+  Haber, y sumar o restar en un epígrafe no es cargar o abonar.
+- **El ancho y la letra del título se comparten con la ficha de cuenta**
+  (varios selectores en una misma regla), para que las dos fichas sean
+  iguales y cambien juntas.
+**Por qué:** idea de Albert: que los epígrafes se consulten como las
+cuentas, con lo que ya había (fichas, enlaces, tarjeta). Es la primera
+parte del modelo de balance en la wiki.
+
 ## 2026-12-08
 
 ### Cambio · Paso A·1: el modelo de balance, desde el BOE

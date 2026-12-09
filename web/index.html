@@ -122,6 +122,36 @@
                     </section>
                 </div>
             </article>
+            <!-- La ficha de un epígrafe del balance (#balance/activo.B.III.1).
+             Como la de la cuenta: aquí el esqueleto, y app.js rellena los
+             huecos y esconde los apartados que el epígrafe no tenga.
+             Empieza escondida. -->
+             <article id="ficha-epigrafe" hidden>
+                <nav id="epigrafe-migas" class="migas" aria-label="Dónde está este epígrafe"></nav>
+
+                <h1 id="epigrafe-titulo"></h1>
+
+                <!-- Los epígrafes de debajo: "III. Deudores comerciales" se
+                 compone de "1. Clientes...", "2. Clientes, empresas del
+                 grupo..." y los demás. -->
+                 <section id="epigrafe-apartado-hijos">
+                    <h2>Se compone de</h2>
+                    <ul id="epigrafe-hijos"></ul>
+                 </section>
+
+                 <!-- Las cuentas que forman el epígrafe, según la primera
+                  columna del modelo de balance del BOE. Las que van entre
+                  paréntesis en el BOE son las que restan. -->
+                  <section id="epigrafe-apartado-cuentas">
+                    <h2>Cuentas que suman</h2>
+                    <ul id="epigrafe-suman"></ul>
+
+                    <h2>Cuentas que restan</h2>
+                    <ul id="epigrafe-restan"></ul>
+                  </section>
+
+                  <p id="epigrafe-sin-cuentas" class="aviso-sin-texto">El BOE no asigna cuentas a este epígrafe.</p>
+             </article>
         </main>
 
         <!-- Columna derecha: la ficha rápida. Escondida hasta que haya cuenta. -->

@@ -1,5 +1,7 @@
 // Lee el cuadro de cuentas, lo muestra como árbol, busca cuentas con el
 // buscador de la cabecera y enseña la ficha de la cuenta que pide la URL (#430).
+// Lee también el modelo de balance, para la ficha de cada epígrafe
+// (#balance/activo.B.III.1).
 
 // Todas las cuentas del JSON. Está fuera de las funciones para que todas puedan
 // usarla. Empieza vacía y la rellena cargarCuentas cuando llega el fichero.
@@ -8,6 +10,19 @@ let todasLasCuentas = [];
 // Las mismas cuentas, pero indexadas por su código para encontrarlas al momento:
 // { "430": cuenta 430, "4": grupo 4, ...}. La rellena cargarCuentas.
 let cuentasPorCodigo = {};
+
+// Los epígrafes del modelo de balance, indexados por su id: 
+// { "activo.B.III.1": epígrafe, ...}. Los rellena cargarcuentas
+let epigrafesPorId = {};
+
+// Todos los epígrafes, en el orden del BOE. Hace falta la lista, además del
+// índice, para recorrerlos en orden (los hijos de un epígrafe). La rellena
+// cargarCuentas.
+let todosLosEpigrafes = [];
+
+// Lo que llevan delante, en la URL, los epígrafes del balance
+// (#balance/activo.B.III.1). Las cuentas no llevan nada (#430).
+const PREFIJO_BALANCE = "balance/";
 
 // Cómo se escribe cada nivel en las etiquetas de la ficha.
 const nombreDelNivel = {
@@ -53,6 +68,16 @@ function crearEnlaceDelArbol(cuenta) {
     nombre.textContent = cuenta.nombre;
     enlace.appendChild(nombre);
 
+    return enlace;
+}
+
+// Fabrica un enlace a la ficha de un epígrafe del balance:
+// <a href="#balance/activo.B.III">III. Deudores comerciales...</a>.
+// lo usan las migas y la lista de los epígrafes de debajo.
+function crearEnlaceAEpigrafe(epigrafe) {
+    const enlace = document.createElement("a");
+    enlace.href = "#" + PREFIJO_BALANCE + epigrafe.id;
+    enlace.textContent = epigrafe.nombre;
     return enlace;
 }
 
@@ -268,6 +293,17 @@ function indexarPorCodigo(cuentas) {
 
     for (const cuenta of cuentas) {
         indice[cuenta.codigo] = cuenta;
+    }
+
+    return indice;
+}
+
+// El mismo índice para los epígrafes del balance, por su id.
+function indexarPorId(epigrafes) {
+    const indice = {};
+
+    for (const epigrafe of epigrafes) {
+        indice[epigrafe.id] = epigrafe;
     }
 
     return indice;
@@ -648,6 +684,137 @@ function mostrarFicha(cuenta) {
     window.scrollTo(0, 0);
 }
 
+// Pinta las migas de pan de un epígrafe: "Activo › B) ACTIVO CORRIENTE ›
+// III. Deudores comerciales...". Se sube por los padres como en pintarMigas.
+function pintarMigasEpigrafe(epigrafe) {
+    const migas = document.getElementById("epigrafe-migas");
+    migas.replaceChildren();
+
+    // Primero, el lado del balance, sin enlace: no es un epígrafe y no
+    // tiene ficha. El id dice en qué lado está.
+    const lado = document.createElement("span");
+    if (epigrafe.id.startsWith("activo")) {
+        lado.textContent = "Activo";
+    } else {
+        lado.textContent = "Patrimonio neto y pasivo";
+    }
+    migas.appendChild(lado);
+
+    const antepasados = [];
+    let actual = epigrafe;
+    while (actual.padre !== null) {
+        actual = epigrafesPorId[actual.padre];
+        antepasados.unshift(actual);
+    }
+
+    // Cada antepasado, precedido de la flecha. Aquí la flecha va delante, y
+    // no detrás como en pintarMigas, porque el primero de todo es el lado.
+    for (const antepasado of antepasados) {
+        const separador = document.createElement("span");
+        separador.className = "separador-migas";
+        separador.textContent = " › ";
+        migas.appendChild(separador);
+
+        migas.appendChild(crearEnlaceAEpigrafe(antepasado));
+    }
+}
+
+// Llena una de las dos listas de cuentas de un epígrafe: cada cuenta como en el árbol: 
+// un enlace con su código y su nombre ("430 Clientes"). Si no
+// hay ninguna, lo dice, como pintarContrapartidas.
+function pintarCuentasEpigrafe(lista, codigos) {
+    lista.replaceChildren();
+
+    if (codigos.length === 0) {
+        const aviso = document.createElement("li");
+        aviso.className = "aviso-sin-texto";
+        aviso.textContent = "Ninguna.";
+        lista.appendChild(aviso);
+        return;
+    }
+
+        for (const codigo of codigos) {
+        const cuenta = cuentasPorCodigo[codigo];
+        // El enlace del árbol: código y nombre juntos, cada uno en su <span>.
+        const enlace = crearEnlaceDelArbol(cuenta);
+        // Como en la ficha rápida: el nombre de un subgrupo, que el BOE
+        // escribe en mayúsculas, con solo la inicial en mayúscula.
+        if (cuenta.nivel === "subgrupo") {
+            enlace.classList.add("enlace-subgrupo");
+        }
+        const elemento = document.createElement("li");
+        elemento.appendChild(enlace);
+        lista.appendChild(elemento);
+    }
+}
+
+// Llena la lista de los epígrafes que cuelgan de este, en el orden del BOE,
+// cada uno como enlace a su ficha. Los epígrafes sólo saben quién es su
+// padre, así que se recorren todos y se cogen los que tienen este por padre.
+// Devuelve cuántos ha puesto, para saber si hay que esconder el apartado.
+function pintarHijosEpigrafe(epigrafe) {
+    const lista = document.getElementById("epigrafe-hijos");
+    lista.replaceChildren();
+
+    let cuantos = 0;
+    for (const otro of todosLosEpigrafes) {
+        if (otro.padre === epigrafe.id) {
+            const elemento = document.createElement("li");
+            elemento.appendChild(crearEnlaceAEpigrafe(otro));
+            lista.appendChild(elemento);
+            cuantos = cuantos + 1;
+        }
+    }
+
+    return cuantos;
+}
+
+// Enseña la ficha de un epígrafe del balance. De momento, solo su título;
+// lo demás lo van rellenando los trozos siguientes.
+// La ficha de cuenta y la ficha rápida se esconden, y el árbol se queda sin
+// marca: los tres son de las cuentas.
+function mostrarFichaEpigrafe(epigrafe) {
+    document.getElementById("ficha-cuenta").hidden = true;
+    document.getElementById("ficha-rapida").hidden = true;
+    quitarMarcasDelArbol();
+
+    const titulo = document.getElementById("epigrafe-titulo");
+    titulo.textContent = epigrafe.nombre;
+    document.title = epigrafe.nombre + " · Cuentas PGC";
+    pintarMigasEpigrafe(epigrafe);
+    pintarCuentasEpigrafe(document.getElementById("epigrafe-suman"), epigrafe.suman);
+    pintarCuentasEpigrafe(document.getElementById("epigrafe-restan"), epigrafe.restan);
+
+    // El apartado de las cuentas solo sale si el epígrafe tiene alguna: los
+    // que solo agrupan a otros ("III. Deudores comerciales...") no tienen.
+    const apartadoCuentas = document.getElementById("epigrafe-apartado-cuentas");
+    if (epigrafe.suman.length > 0 || epigrafe.restan.length > 0) {
+        apartadoCuentas.hidden = false;
+    } else {
+        apartadoCuentas.hidden = true;
+    }
+
+    const cuantosHijos = pintarHijosEpigrafe(epigrafe);
+    const apartadoHijos = document.getElementById("epigrafe-apartado-hijos");
+    if (cuantosHijos > 0) {
+        apartadoHijos.hidden = false;
+    } else {
+        apartadoHijos.hidden = true;
+    }
+
+    // El aviso, sólo si no hay nada que enseñar: ni hijos ni cuentas. Pasa en
+    // tres epígrafes, como los "4. Derivados." de los grupos IV del activo.
+    const avisoSinCuentas = document.getElementById("epigrafe-sin-cuentas");
+    if (cuantosHijos === 0 && apartadoCuentas.hidden === true) {
+        avisoSinCuentas.hidden = false;
+    } else {
+        avisoSinCuentas.hidden = true;
+    }
+
+    document.getElementById("ficha-epigrafe").hidden = false;
+    window.scrollTo(0, 0);
+}
+
 // ---------------------------------------------------------------------------
 // La tarjeta de una cuenta: sale al dejar el ratón (o llegar con el teclado)
 // sobre un número de la ficha, como las vistas previas de la Wikipedia.
@@ -658,7 +825,7 @@ function mostrarFicha(cuenta) {
 // presentación, y el grupo y el subgrupo de la ficha rápida (los enlaces de
 // su lista de datos). Es un selector, escrito igual que en el CSS: la coma
 // quiere decir "o".
-const enlacesConTarjeta = "a.contrapartida, a.remision, #ficha-rapida-datos a";
+const enlacesConTarjeta = "a.contrapartida, a.remision, #ficha-rapida-datos a, #epigrafe-apartado-cuentas a";
 
 // El temporizador de la tarjeta. setTimeout devuelve un número que lo
 // identifica; se guarda aquí para poder cancelarlo con clearTimeout si el
@@ -828,7 +995,8 @@ function quitarTarjetaConEscape(evento) {
     }
 }
 
-// El enrutador: mira qué código hay en la URL (#430) y decide qué se enseña.
+// El enrutador: mira qué hay en la URL, una cuenta (#430) o un epígrafe del
+// balance (#balance/activo.B.III.1), y decide qué se enseña.
 // La llama el navegador cada vez que cambia la URL (un enlace, el botón
 // "atrás", alguien que lo escribe a mano), y cargarCuentas al empezar, por si
 // se ha abierto un enlace directo a una cuenta.
@@ -850,6 +1018,10 @@ function mostrarCuentaDeLaUrl() {
     }
 
     aviso.hidden = true;
+    // La ficha del epígrafe se esconde siempre al empezar; sólo vuelve a
+    // salir si la URL pide un epígrafe (más abajo).
+document.getElementById("ficha-epigrafe").hidden = true;
+
     // El título vuelve al de la web; si luego se abre una ficha,
     // mostrarFicha lo cambia por el de la cuenta.
     document.title = "Cuentas PGC";
@@ -859,6 +1031,27 @@ function mostrarCuentaDeLaUrl() {
         ficha.hidden = true;
         fichaRapida.hidden = true;
         quitarMarcasDelArbol();
+        return;
+    }
+
+    // Un epígrafe del balance: #balance/activo.B.III.1. Se mira antes que
+    // las cuentas, y las cuentas no llevan prefijo, así que #430 sigue
+    // funcionando como siempre.
+    if (codigo.startsWith(PREFIJO_BALANCE)) {
+        const idDelEpigrafe = codigo.slice(PREFIJO_BALANCE.length);
+        const epigrafe = epigrafesPorId[idDelEpigrafe];
+
+        if (epigrafe === undefined) {
+            ficha.hidden = true;
+            fichaRapida.hidden = true;
+            quitarMarcasDelArbol();
+            aviso.textContent = "No hay ningún epígrafe «" + idDelEpigrafe + "» en el modelo de balance.";
+            aviso.hidden = false;
+            Window.scrollTo(0, 0);
+            return;
+        }
+
+        mostrarFichaEpigrafe(epigrafe);
         return;
     }
 
@@ -881,6 +1074,9 @@ async function cargarCuentas() {
     const respuesta = await fetch("../data/accounts.json");
     todasLasCuentas = await respuesta.json();
     cuentasPorCodigo = indexarPorCodigo(todasLasCuentas);
+    const respuestaBalance = await fetch("../data/balance-model.json");
+    todosLosEpigrafes = await respuestaBalance.json();
+    epigrafesPorId = indexarPorId(todosLosEpigrafes);
     pintarArbol();
 
     // Ahora que ya hay cuentas, se mira si la URL pide alguna.

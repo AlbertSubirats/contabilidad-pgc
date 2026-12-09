@@ -432,15 +432,18 @@ body {
    margin-left y margin-right: auto la centran en su columna: el navegador
    reparte a partes iguales, a izquierda y derecha, el sitio que sobra. Si no
    sobra (la columna mide menos de 64em), los dos márgenes valen cero.
-   El aviso de cuenta inexistente, igual, para que salga donde saldría la ficha. */
+   El aviso de cuenta inexistente, igual, para que salga donde saldría la ficha.
+   Y la ficha de un epígrafe, igual que la de cuenta. */
 #ficha-cuenta,
+#ficha-epigrafe,
 #aviso-cuenta {
     max-width: 64em;
     margin-left: auto;
     margin-right: auto;
 }
 
-#ficha-titulo {
+#ficha-titulo,
+#epigrafe-titulo {
     margin: 0.3em 0 0.4em;
     font-family: Georgia, serif;
     font-size: 2em;
@@ -1051,4 +1054,59 @@ details[open] > summary::before {
    en medio de un párrafo, el subrayado es lo que dice "esto es un enlace". */
 .pagina-texto a {
     color: var(--color-enlace);
+}
+
+/* ---------------------------------------------------------------------------
+   La ficha de un epígrafe del balance (#balance/activo.B.III.1)
+   --------------------------------------------------------------------------- */
+
+/* Sus listas (los epígrafes de debajo y las cuentas), una línea por
+   elemento y sin viñetas, como el árbol. */
+#ficha-epigrafe ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+#ficha-epigrafe li {
+    margin-bottom: 0.35em;
+}
+
+/* Los enlaces, en el color de enlace y sin subrayar hasta pasar el ratón,
+    como las migas. */
+#ficha-epigrafe li a {
+    color: var(--color-enlace);
+    text-decoration: none;
+}
+
+#ficha-epigrafe li a:hover,
+#ficha-epigrafe li a:focus-visible {
+    text-decoration: underline;
+}
+
+/* Las cuentas, hechas como las líneas del árbol: una rejilla con el código
+   (en gris, por la clase codigo-arbol) y el nombre al lado. La columna del
+   código mide siempre 3em, y no "lo que mida", para que todos los nombres
+   empiecen a la misma altura: hay códigos de tres cifras y de cuatro. */
+#epigrafe-apartado-cuentas a {
+    display: grid;
+    grid-template-columns: 3em 1fr;
+    column-gap: 0.5em;
+}
+
+
+/* El título, en el marrón del nombre de las cuentas: el epígrafe no tiene
+   código que vaya delante, todo él es "lo que es". La letra y el tamaño los
+   comparte con #ficha-titulo, más arriba. */
+#epigrafe-titulo {
+    color: var(--color-tinta-marron);
+}
+
+/* Los apartados, como "Se cargará" y "Se abonará": serifa y sin negrita. En
+   el color de la tinta, y no en azul y ámbar: esos colores quieren decir Debe
+   y Haber, y sumar o restar en un epígrafe no es cargar o abonar. */
+#ficha-epigrafe h2 {
+    margin: 1.6em 0 0.5em;
+    font-family: Georgia, serif;
+    font-size: 1.25em;
+    font-weight: normal;
 }
