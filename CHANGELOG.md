@@ -12,6 +12,42 @@ El historial de **decisiones** y **cambios** del proyecto, con su *por qué*.
 
 ## 2026-12-09
 
+### Cambio · Paso A·1 quater: el modelo de balance en el árbol
+**Qué:** el margen izquierdo lleva, debajo del cuadro de cuentas, un segundo
+árbol, "Modelo de balance": dos cajas plegables, "Activo" y "Patrimonio
+neto y pasivo", con los 117 epígrafes dentro en el orden del BOE, cada uno
+como enlace a su ficha. Al abrir un epígrafe, el árbol se despliega hasta
+él y lo resalta, como con las cuentas; al abrir una cuenta, la marca del
+epígrafe se va, y al revés.
+**Decisiones del paso:**
+- **Los dos árboles, uno debajo del otro, y no en pestañas.** Con los grupos
+  plegados, el cuadro ocupa nueve líneas y el balance se ve sin hacer nada.
+  Con pestañas habría que recordar cuál está activa, y la marca de un
+  epígrafe abierto podría quedar en la pestaña escondida.
+- **El árbol del balance se pinta con una función recursiva**
+  (`crearRamaDeEpigrafe`, que se llama a sí misma para cada hijo). El
+  cuadro de cuentas tiene siempre tres niveles y se pinta con tres bucles;
+  el balance llega a cuatro, y no igual en todas las ramas.
+- **Los epígrafes con hijos y sin ellos van mezclados, en el orden del
+  BOE** ("III. Reservas." tiene hijos; "II. Prima de emisión.", no). Los
+  que no tienen hijos y van seguidos se juntan en una lista, y se meten
+  hacia dentro lo que mide el triángulo, para que los números del mismo
+  nivel queden en columna.
+- **El número del epígrafe va en gris y en su columna**, como el código de
+  las cuentas. Se saca cortando el nombre del BOE por el primer espacio.
+- **Los cinco de arriba ("A) ACTIVO NO CORRIENTE") se enseñan como los
+  subgrupos**, en minúsculas con la inicial en mayúscula. Solo en el árbol:
+  el JSON, la ficha y las migas los dejan como el BOE.
+- **"Activo" y "Patrimonio neto y pasivo" son texto y no enlace:** no son
+  epígrafes y no tienen ficha, como en las migas.
+- **El CSS del árbol pasa de `#arbol-cuentas` a la clase `.arbol`**, que
+  llevan los dos árboles: el mismo aspecto sin repetir reglas.
+- **En el móvil, el botón pasa de "☰ Cuadro de cuentas" a "☰ Índice"**,
+  porque ahora abre los dos árboles. Elegir un epígrafe lo cierra, como
+  elegir una cuenta.
+**Por qué:** para llegar a cualquier epígrafe sin conocer su ruta. Hasta
+ahora solo se llegaba desde la ficha rápida de una cuenta.
+
 ### Cambio · Paso A·1 ter: de la cuenta a su epígrafe
 **Qué:** la ficha rápida de cada cuenta lleva una línea "En el balance" con
 el epígrafe (o los epígrafes) donde se presenta, como enlace a su ficha. Si

@@ -677,8 +677,10 @@ body {
     list-style: none;
 }
 
-/* Árbol del cuadro de cuentas, con el aspecto de la maqueta A.
-   El título "Cuadro de cuentas", pequeño, en mayúsculas y en gris. */
+/* Los dos árboles del margen (el cuadro de cuentas y el modelo de balance),
+   con el aspecto de la maqueta A. Comparten la clase "arbol".
+   Los títulos ("Cuadro de cuentas", "Modelo de balance"), pequeños, en
+   mayúsculas y en gris. */
 .columna-arbol h2 {
     font-size: 0.75em;
     font-weight: normal;
@@ -689,7 +691,7 @@ body {
 
 /* Todo el árbol, con la letra un poco más pequeña que la ficha: es una
    columna lateral y así caben más palabras por línea. */
-#arbol-cuentas {
+.arbol {
     font-size: 0.9em;
 }
 
@@ -699,8 +701,8 @@ body {
    triángulo del padre (margin-left), y el contenido, un poco a su derecha
    (padding-left). Como la línea ya dice qué cuelga de qué, basta con meterlo
    poco hacia dentro, y queda más sitio para los nombres. */
-#arbol-cuentas details details,
-#arbol-cuentas ul {
+.arbol details details,
+.arbol ul {
     margin-left: 0.3em;
     padding-left: 0.6em;
     border-left: 1px solid var(--color-linea);
@@ -745,24 +747,47 @@ details[open] > summary::before {
     font-family: Georgia, serif;
 }
 
+/* "Activo" y "Patrimonio neto y pasivo", en el árbol del balance: su título
+   es texto y no enlace, así que no le llega el aire que llevan los enlaces
+   (padding y margin-bottom en las reglas de .arbol a). Se le da aquí el
+   mismo, para que no queden más apretados que los grupos de arriba. */
+.titulo-lado {
+    margin-bottom: 0.35em;
+    padding: 0.2em 0.4em;
+    line-height: 1.3;
+}
+
+/* En el árbol del balance, un epígrafe con hijos y otro sin ellos pueden ir
+   seguidos ("III. Reservas." y "IV. (Acciones...)"). El que no tiene hijos
+   no lleva triángulo, y su número empezaría donde el triángulo del otro.
+   Se le mete hacia dentro lo que mide el triángulo con su hueco, para que
+   todos los números del mismo nivel queden en la misma columna. */
+#arbol-balance li {
+    padding-left: 1em;
+}
+
 /* El BOE escribe los 78 subgrupos en MAYÚSCULAS ("PROVEEDORES"), que en
    una columna estrecha se leen mal. Aquí se enseñan en minúsculas con la
    inicial en mayúscula ("Proveedores"), como en la maqueta A. Es solo el
    aspecto: el dato del JSON no cambia, y la ficha, las migas y la ficha
    rápida siguen escribiéndolo tal como viene en el BOE.
    ::first-letter es la primera letra del elemento: se le devuelve la
-   mayúscula después de pasarlo todo a minúsculas. */
-.titulo-subgrupo .nombre-arbol {
+   mayúscula después de pasarlo todo a minúsculas.
+   Lo mismo para los cinco epígrafes de arriba del balance ("A) ACTIVO
+   CORRIENTE"), que llevan la clase titulo-mayusculas. */
+.titulo-subgrupo .nombre-arbol,
+.titulo-mayusculas .nombre-arbol {
     text-transform: lowercase;
 }
 
-.titulo-subgrupo .nombre-arbol::first-letter {
+.titulo-subgrupo .nombre-arbol::first-letter,
+.titulo-mayusculas .nombre-arbol::first-letter {
     text-transform: uppercase;
 }
 
 /* Las cuentas de un subgrupo, sin viñetas. Lo de meterlas hacia dentro va
    arriba, con la línea guía. */
-#arbol-cuentas ul {
+.arbol ul {
     margin-top: 0;
     margin-bottom: 0;
     list-style: none;
@@ -774,7 +799,7 @@ details[open] > summary::before {
    Las líneas de un mismo nombre van juntas (line-height: 1.3) y entre una
    cuenta y la siguiente hay más aire (margin-bottom): así cada cuenta se ve
    como un bloque y se sabe dónde acaba una y empieza la otra. */
-#arbol-cuentas a {
+.arbol a {
     display: grid;
     grid-template-columns: auto 1fr;
     column-gap: 0.5em;
@@ -795,21 +820,21 @@ details[open] > summary::before {
 
 /* El camino hasta la cuenta abierta (su grupo y su subgrupo), en el color de
    enlace, código incluido. Las clases las pone y las quita app.js. */
-#arbol-cuentas .en-camino,
-#arbol-cuentas .en-camino .codigo-arbol {
+.arbol .en-camino,
+.arbol .en-camino .codigo-arbol {
     color: var(--color-enlace);
 }
 
 /* La cuenta abierta, resaltada: fondo de papel más oscuro y una barra a la
    izquierda. La barra es una sombra hacia dentro (inset) de 3 píxeles sin
    difuminar: a diferencia de un borde, no ocupa sitio y no mueve el texto. */
-#arbol-cuentas .actual {
+.arbol .actual {
     background-color: var(--color-papel-oscuro);
     box-shadow: inset 3px 0 0 var(--color-enlace);
     font-weight: bold;
 }
 
-#arbol-cuentas .actual .codigo-arbol {
+.arbol .actual .codigo-arbol {
     color: var(--color-enlace);
 }
 
@@ -836,16 +861,16 @@ details[open] > summary::before {
    oscurece un poco, y así se ve qué cuenta vas a pulsar aunque su nombre
    ocupe tres líneas. Al llegar con el teclado (:focus-visible), se subraya.
    Las de la lista del buscador tienen sus propias reglas, arriba. */
-#arbol-cuentas a {
+.arbol a {
     color: inherit;
     text-decoration: none;
 }
 
-#arbol-cuentas a:hover {
+.arbol a:hover {
     background-color: var(--color-papel-oscuro);
 }
 
-#arbol-cuentas a:focus-visible {
+.arbol a:focus-visible {
     text-decoration: underline;
 }
 

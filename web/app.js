@@ -228,7 +228,7 @@ function abrirPrimerResultado(evento) {
 function abrirArbol() {
     const boton = document.getElementById("boton-arbol");
     document.getElementById("panel-arbol").classList.add("abierto");
-    boton.textContent = "✕ Cerrar el cuadro";
+    boton.textContent = "✕ Cerrar el índice";
     boton.setAttribute("aria-expanded", "true");
 }
 
@@ -236,7 +236,7 @@ function abrirArbol() {
 function cerrarArbol() {
     const boton = document.getElementById("boton-arbol");
     document.getElementById("panel-arbol").classList.remove("abierto");
-    boton.textContent = "☰ Cuadro de cuentas";
+    boton.textContent = "☰ Índice";
     boton.setAttribute("aria-expanded", "false");
 }
 
@@ -266,6 +266,8 @@ function cerrarArbolSiSeEligeCuenta(evento) {
 
 // Construye un índice para encontrar rápido los hijos de cualquier código:
 // { "4": [subgrupos del 4], "43": [cuentas del 43], ...}
+// Sirve igual para los epígrafes del balance, que también saben quién es su
+// padre: { "activo.B.III": [sus epígrafes 1. a 6.], ...}
 function agruparPorPadre(cuentas) {
     const hijosPorPadre = {};
 
@@ -361,14 +363,123 @@ function pintarArbol() {
     }
 }
 
+// Fabrica el enlace de un epígrafe en el árbol del balance, con el mismo
+// aspecto que las cuentas: el número en gris y en su columna, y el nombre al
+// lado. El BOE da el nombre entero ("III. Deudores comerciales..."), así que
+// se corta por el primer espacio: lo de antes es el número ("III."), y lo de
+// después, el nombre. indexOf dice en qué posición está el primer espacio.
+function crearEnlaceDelArbolDeBalance(epigrafe) {
+    const enlace = crearEnlaceAEpigrafe(epigrafe);
+    enlace.textContent = "";
+
+    const posicionEspacio = epigrafe.nombre.indexOf(" ");
+
+    const numero = document.createElement("span");
+    numero.className = "codigo-arbol";
+    numero.textContent = epigrafe.nombre.slice(0, posicionEspacio);
+    enlace.appendChild(numero);
+
+    const nombre = document.createElement("span");
+    nombre.className = "nombre-arbol";
+    nombre.textContent = epigrafe.nombre.slice(posicionEspacio + 1);
+    enlace.appendChild(nombre);
+
+    return enlace;
+}
+
+// Fabrica la caja plegable de un epígrafe que tiene otros debajo, con todos
+// ellos dentro. Es una función RECURSIVA: para pintar a sus hijos se llama a
+// sí misma, y cada hijo hace lo mismo con los suyos. Así sirve para cualquier
+// profundidad, sin saber de antemano cuántos niveles hay (el balance tiene
+// hasta cuatro, y no en todas las ramas los mismos). Se para sola: un
+// epígrafe sin hijos no vuelve a llamarla, va como línea de una lista.
+// Los hijos sin hijos que van seguidos se juntan en una misma lista (<ul>),
+// para que queden como las cuentas del otro árbol; listaDeHojas es la lista
+// que se está llenando, y null cuando toca empezar otra.
+function crearRamaDeEpigrafe(epigrafe, hijosPorPadre) {
+    const caja = document.createElement("details");
+
+    const titulo = document.createElement("summary");
+    titulo.appendChild(crearEnlaceDelArbolDeBalance(epigrafe));
+    // Los de arriba del todo ("A) ACTIVO NO CORRIENTE") vienen en mayúsculas
+    // en el BOE: la clase titulo-mayusculas los enseña como los subgrupos.
+    if (epigrafe.padre === null) {
+        titulo.className = "titulo-mayusculas";
+    }
+    caja.appendChild(titulo);
+
+    let listaDeHojas = null;
+
+    for (const hijo of hijosPorPadre[epigrafe.id]) {
+        if (hijosPorPadre[hijo.id] !== undefined) {
+            // Tiene hijos: su propia caja, hecha por esta misma función.
+            caja.appendChild(crearRamaDeEpigrafe(hijo, hijosPorPadre));
+            listaDeHojas = null;
+        } else {
+            // No tiene: una línea en la lista de hojas, que se crea si no hay.
+            if (listaDeHojas === null) {
+                listaDeHojas = document.createElement("ul");
+                caja.appendChild(listaDeHojas);
+            }
+            const elemento = document.createElement("li");
+            elemento.appendChild(crearEnlaceDelArbolDeBalance(hijo));
+            listaDeHojas.appendChild(elemento);
+        }
+    }
+
+    return caja;
+}
+
+// Construye el árbol del modelo de balance: dos cajas, "Activo" y
+// "Patrimonio neto y pasivo", y dentro de cada una las ramas de sus
+// epígrafes de arriba (A), B)...). Las dos cajas no son epígrafes y no
+// tienen ficha: su título es texto, sin enlace. Llevan id para que
+// marcarEpigrafeEnArbol pueda abrirlas.
+function pintarArbolBalance() {
+    const arbol = document.getElementById("arbol-balance");
+    arbol.replaceChildren();
+
+    const hijosPorPadre = agruparPorPadre(todosLosEpigrafes);
+
+    const lados = [
+        { prefijo: "activo", titulo: "Activo" },
+        { prefijo: "pasivo", titulo: "Patrimonio neto y pasivo" },
+    ];
+
+    for (const lado of lados) {
+        const cajaLado = document.createElement("details");
+        cajaLado.id = "arbol-balance-" + lado.prefijo;
+
+        const tituloLado = document.createElement("summary");
+        // Con serifa como los grupos (titulo-grupo), y con su aire
+        // (titulo-lado). Un elemento puede llevar varias clases, separadas
+        // por un espacio.
+        tituloLado.className = "titulo-grupo titulo-lado";
+        tituloLado.textContent = lado.titulo;
+        cajaLado.appendChild(tituloLado);
+
+        // Los epígrafes de arriba de este lado: sin padre, y con el id
+        // empezando por el lado ("activo.A", "activo.B").
+        for (const epigrafe of todosLosEpigrafes) {
+            if (epigrafe.padre === null && epigrafe.id.startsWith(lado.prefijo)) {
+                cajaLado.appendChild(crearRamaDeEpigrafe(epigrafe, hijosPorPadre));
+            }
+        }
+
+        arbol.appendChild(cajaLado);
+    }
+}
+
 // Quita del árbol las marcas de la cuenta anterior: la "actual" y las "en
 // camino". querySelectorAll es como querySelector pero devuelve TODOS los
 // elementos que cumplen el selector, no solo el primero. La coma del
 // selector quiere decir "o", como en el CSS.
 // classList es la lista de clases de un elemento; remove quita una sin
 // tocar las demás que tenga.
+// Se buscan en todo el margen (panel-arbol), no en un solo árbol: la marca
+// anterior puede estar en el de las cuentas o en el del balance.
 function quitarMarcasDelArbol() {
-    const arbol = document.getElementById("arbol-cuentas");
+    const arbol = document.getElementById("panel-arbol");
     const marcados = arbol.querySelectorAll(".actual, .en-camino");
 
     for (const enlace of marcados) {
@@ -419,6 +530,40 @@ function marcarEnArbol(cuenta) {
     if (enlaceActual !== null) {
         enlaceActual.scrollIntoView({ block: "nearest" });
     }
+}
+
+// Lo mismo que marcarEnArbol, para un epígrafe en el árbol del balance:
+// resalta el epígrafe, pone en el color de enlace los de encima y abre sus
+// cajas. Aquí todos los epígrafes están en el árbol, así que siempre hay
+// enlace. Al final se abre también la caja del lado (Activo, o Patrimonio
+// neto y pasivo), que no es un epígrafe y no sale al subir por los padres.
+function marcarEpigrafeEnArbol(epigrafe) {
+    const arbol = document.getElementById("arbol-balance");
+    quitarMarcasDelArbol();
+
+    let actual = epigrafe;
+    while (actual !== undefined) {
+        const enlace = arbol.querySelector('a[href="#' + PREFIJO_BALANCE + actual.id + '"]');
+
+        if (actual === epigrafe) {
+            enlace.classList.add("actual");
+        } else {
+            enlace.classList.add("en-camino");
+        }
+        enlace.closest("details").open = true;
+
+        // Como en marcarEnArbol: arriba del todo, padre es null y
+        // epigrafesPorId[null] da undefined, y el while se para.
+        actual = epigrafesPorId[actual.padre];
+    }
+
+    if (epigrafe.id.startsWith("activo")) {
+        document.getElementById("arbol-balance-activo").open = true;
+    } else {
+        document.getElementById("arbol-balance-pasivo").open = true;
+    }
+
+    arbol.querySelector(".actual").scrollIntoView({ block: "nearest" });
 }
 
 // Llena un hueco de la ficha con un <p> por cada párrafo de la lista, con las
@@ -822,12 +967,13 @@ function pintarHijosEpigrafe(epigrafe) {
 
 // Enseña la ficha de un epígrafe del balance. De momento, solo su título;
 // lo demás lo van rellenando los trozos siguientes.
-// La ficha de cuenta y la ficha rápida se esconden, y el árbol se queda sin
-// marca: los tres son de las cuentas.
+// La ficha de cuenta y la ficha rápida se esconden: son de las cuentas. En
+// el margen, se marca el epígrafe en el árbol del balance (y se quita la
+// marca de la cuenta que hubiera).
 function mostrarFichaEpigrafe(epigrafe) {
     document.getElementById("ficha-cuenta").hidden = true;
     document.getElementById("ficha-rapida").hidden = true;
-    quitarMarcasDelArbol();
+    marcarEpigrafeEnArbol(epigrafe);
 
     const titulo = document.getElementById("epigrafe-titulo");
     titulo.textContent = epigrafe.nombre;
@@ -1129,6 +1275,7 @@ async function cargarCuentas() {
     todosLosEpigrafes = await respuestaBalance.json();
     epigrafesPorId = indexarPorId(todosLosEpigrafes);
     pintarArbol();
+    pintarArbolBalance();
 
     // Ahora que ya hay cuentas, se mira si la URL pide alguna.
     mostrarCuentaDeLaUrl();
@@ -1161,7 +1308,8 @@ document.getElementById("boton-arbol").addEventListener("click", abrirOCerrarArb
 // Encargo al navegador: al pulsar dentro del árbol, ciérralo si se ha
 // elegido una cuenta. Como con el buscador, se escucha el clic y no el
 // cambio de URL: pulsar la cuenta que ya está abierta no cambia la URL.
-document.getElementById("arbol-cuentas").addEventListener("click", cerrarArbolSiSeEligeCuenta);
+// Se escucha en todo el margen, para que valga en los dos árboles.
+document.getElementById("panel-arbol").addEventListener("click", cerrarArbolSiSeEligeCuenta);
 
 // Encargos al navegador para la tarjeta de una cuenta. Se escucha en toda la
 // página (document) y no en cada número, porque los números se crean de nuevo

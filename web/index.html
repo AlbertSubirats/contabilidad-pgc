@@ -33,7 +33,7 @@
                  aria-expanded le dice al lector de pantalla si lo que abre
                  está abierto ("true") o cerrado ("false"); aria-controls, qué
                  es lo que abre (el id del árbol). Los dos los cambia app.js. -->
-            <button type="button" id="boton-arbol" class="boton-arbol" aria-expanded="false" aria-controls="panel-arbol">☰ Cuadro de cuentas</button>
+            <button type="button" id="boton-arbol" class="boton-arbol" aria-expanded="false" aria-controls="panel-arbol">☰ Índice</button>
 
             <div class="buscador">
                 <!-- La caja, como en la maqueta B: la lupa, el sitio para
@@ -70,11 +70,17 @@
             <a class="enlace-acerca" href="about.html">Acerca de esta web</a>
         </header>
 
-        <!-- Columna izquierda: el cuadro de cuentas -->
+        <!-- Columna izquierda: el índice, con dos árboles uno debajo del
+             otro: el cuadro de cuentas y el modelo de balance. Los dos llevan
+             la clase "arbol", que es la que les da el aspecto en styles.css. -->
         <aside id="panel-arbol" class="columna-arbol">
             <h2>Cuadro de cuentas</h2>
             <!-- Empieza vacío: el árbol lo crea app.js con los datos del JSON -->
-            <nav id="arbol-cuentas"></nav>
+            <nav id="arbol-cuentas" class="arbol" aria-label="Cuadro de cuentas"></nav>
+
+            <h2>Modelo de balance</h2>
+            <!-- También vacío: lo crea app.js con balance-model.json -->
+            <nav id="arbol-balance" class="arbol" aria-label="Modelo de balance"></nav>
         </aside>
 
         <!-- Columna central: la ficha de la cuenta, que es lo principal -->
