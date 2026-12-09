@@ -539,6 +539,13 @@ cuadro de cuentas y el modelo en el mismo margen se decide en el paso.
 > **Pendiente, sin paso:** que el buscador de la cabecera encuentre también
 > los epígrafes.
 
+> **Pendiente, sin paso (idea de Albert, 09/12/2026):** ahora las
+> subcuentas (2801, 2802...) solo se encuentran con el buscador: ni el árbol
+> ni la ficha de su cuenta las enseñan. Para estudiar es un fallo de diseño.
+> Posibilidad: una tarjeta a la izquierda de la pantalla con las subcuentas
+> de la cuenta abierta. Dónde va exactamente y cómo convive con el árbol se
+> decide al hacer el paso.
+
 #### Paso A·2 · Las masas del análisis
 **Qué:** a qué masa va cada epígrafe: activo no corriente, existencias,
 realizable, disponible, patrimonio neto, pasivo no corriente y pasivo
