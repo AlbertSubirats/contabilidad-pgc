@@ -12,6 +12,36 @@ El historial de **decisiones** y **cambios** del proyecto, con su *por qué*.
 
 ## 2026-12-09
 
+### Cambio · Paso A·1 ter: de la cuenta a su epígrafe
+**Qué:** la ficha rápida de cada cuenta lleva una línea "En el balance" con
+el epígrafe (o los epígrafes) donde se presenta, como enlace a su ficha. Si
+la cuenta resta en él, lo dice: "1. Clientes por ventas y prestaciones de
+servicios. (resta)" en la 437. Si no está en el modelo, sale el aviso "No
+aparece en el modelo de balance.". La busca `buscarEpigrafesDeCuenta`, que
+recorre todos los epígrafes y mira sus dos listas.
+**Decisiones del paso:**
+- **Una cuenta entra si el BOE la nombra a ella o a un antepasado suyo.**
+  Se pregunta si el código de la cuenta *empieza por* el código citado: la
+  440 empieza por "44" y entra en "3. Deudores varios". Con las 828 cuentas
+  y subcuentas: 303 las nombra el BOE tal cual, 110 entran por un
+  antepasado y 415 no aparecen (la mayoría, de los grupos 6 a 9, que no
+  van al balance).
+- **Los descendientes no cuentan.** El BOE no nombra la 280, sino sus
+  subcuentas (la 2801 en "1. Desarrollo", la 2802 en "2. Concesiones"...).
+  La 280 sale con el aviso, y cada subcuenta lleva a su epígrafe. Juntar
+  los seis epígrafes en la 280 sería afirmar algo que el BOE no dice de
+  ella. Pasa en 40 cuentas.
+- **Se marca "(resta)".** El dato ya estaba en el JSON, y ver que una
+  corrección de valor resta en el epígrafe de su cuenta enseña contabilidad.
+- **Una cuenta puede salir en dos epígrafes.** Pasa con la 551, la 5523,
+  la 5524 y la 5525, que el BOE pone en el activo y en el pasivo (según su
+  saldo). Cada epígrafe va en su renglón.
+- **El enlace del epígrafe va `inline` y no en rejilla** como el grupo y el
+  subgrupo, para que "(resta)" siga en su mismo renglón. La regla nueva
+  gana porque es más concreta (dos clases contra una).
+**Por qué:** cierra el camino de ida y vuelta: del epígrafe se iba a la
+cuenta (A·1 bis), y ahora de la cuenta se va a su epígrafe.
+
 ### Cambio · Paso A·1 bis: la ficha de un epígrafe del balance
 **Qué:** la web carga `data/balance-model.json` y enseña una ficha para cada
 epígrafe en `#balance/<id>`, por ejemplo `#balance/activo.B.III.1`. La

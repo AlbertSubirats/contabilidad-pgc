@@ -583,6 +583,31 @@ function pintarContrapartidas(lista, codigos, avisoSiNoHay) {
     }
 }
 
+// Busca los epígrafes del balance donde entra una cuenta. Una cuenta entra
+// si el BOE la nombra a ella o a uno de sus antepasados: la 440 entra por el
+// "44" de "3. Deudores varios". Se pregunta si el código de la cuenta EMPIEZA
+// por el código citado, y no al revés: que la 2801 esté en "1. Desarrollo"
+// no dice nada de la 280, y la 280 no debe salir ahí.
+// Devuelve una lista; en cada elemento, el epígrafe y si la cuenta resta en él.
+function buscarEpigrafesDeCuenta(codigo) {
+    const encontrados = [];
+
+    for (const epigrafe of todosLosEpigrafes) {
+        for (const citado of epigrafe.suman) {
+            if (codigo.startsWith(citado)) {
+                encontrados.push({ epigrafe: epigrafe, resta: false });
+            }
+        }
+        for (const citado of epigrafe.restan) {
+            if (codigo.startsWith(citado)) {
+                encontrados.push({ epigrafe: epigrafe, resta: true });
+            }
+        }
+    }
+
+    return encontrados;
+}
+
 // Rellena la ficha rápida del margen derecho: solo datos que están en el
 // JSON o que salen del código (el grupo es su primera cifra; el subgrupo, sus
 // dos primeras). Nada que haya que deducir del texto del PGC.
@@ -610,6 +635,32 @@ function pintarFichaRapida(cuenta) {
         enlaceSubgrupo.classList.add("enlace-subgrupo");
         anadirDato(datos, "Subgrupo", enlaceSubgrupo);
     }
+
+    // Dónde se presenta en el balance: cada epígrafe en su renglón, como
+    // enlace a su ficha. Van todos dentro de una caja (<div>) porque
+    // anadirDato recibe un solo valor, y aquí puede haber dos: la 551 está
+    // en el activo y en el pasivo.
+    const epigrafes = buscarEpigrafesDeCuenta(cuenta.codigo);
+    const enBalance = document.createElement("div");
+
+    if (epigrafes.length === 0) {
+        const aviso = document.createElement("span");
+        aviso.className = "aviso-sin-texto";
+        aviso.textContent = "No aparece en el modelo de balance.";
+        enBalance.appendChild(aviso);
+    }
+
+    for (const encontrado of epigrafes) {
+        const renglon = document.createElement("div");
+        renglon.className = "renglon-balance";
+        renglon.appendChild(crearEnlaceAEpigrafe(encontrado.epigrafe));
+        if (encontrado.resta) {
+            renglon.appendChild(document.createTextNode(" (resta)"));
+        }
+        enBalance.appendChild(renglon);
+    }
+
+    anadirDato(datos, "En el balance", enBalance);
 
     const cargos = document.getElementById("ficha-rapida-cargos");
     const abonos = document.getElementById("ficha-rapida-abonos");

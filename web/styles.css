@@ -620,6 +620,15 @@ body {
     text-decoration: none;
 }
 
+/* El epígrafe de "En el balance" no tiene código y nombre que alinear: va
+   como texto normal (inline), para que el "(resta)" siga en su mismo
+   renglón. Con la rejilla de arriba, el enlace ocupaba todo el ancho y el
+   "(resta)" bajaba al renglón siguiente. Esta regla gana a la de arriba
+   porque es más concreta: nombra dos clases y no una. */
+.columna-ficha-rapida .renglon-balance a {
+    display: inline;
+}
+
 .columna-ficha-rapida dd a:hover {
     text-decoration: underline;
 }
